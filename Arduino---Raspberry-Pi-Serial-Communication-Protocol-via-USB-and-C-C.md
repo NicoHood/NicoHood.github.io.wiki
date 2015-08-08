@@ -1,9 +1,8 @@
 *Extracted from the old Wordpress blog.*
 
-**Please have a look at the repository for the most up to date information
+**Please have a look at the repository for the most up to date information**
 https://github.com/NicoHood/NicoHoodProtocol
 https://github.com/NicoHood/SerialProtocol
-**
 
 <h1><span style="color:#ff0000;">Update 1.5 in work please be patient. Some Syntax may be broken at the moment, sorry. But great stuff is in work!
 </span></h1>
