@@ -4,7 +4,7 @@ Compiling AVR programs with Windows is very tricky. Compiling makefiles with Lin
 
 This tutorial covers how to install the avr-gcc tools and how to exchange the code with your Windows PC. Optionally there are also notes for **Ubuntu as well** (works nearly the same).
 
-### Step 1: Installing avr-gcc
+# Step 1: Installing avr-gcc
 
 For compiling avr programs we need a compiler of course. It's called avr-gcc (but the package is called gcc-avr). Currently there are two mainly available versions of the compiler: 4.7.2 and 4.8.1
 
@@ -25,7 +25,7 @@ sudo apt-get install gcc-avr avr-libc
 avr-gcc -v
 ```
 
-### Step 2: Testing compilation
+# Step 2: Testing compilation
 
 Now we need to check if the compiling in general works. In this example I simply download one of my projects: [HoodLoader2](https://github.com/NicoHood/HoodLoader2). You will notice that the flash size shrinks with the newer 4.8.1 version. 
 ```bash
@@ -36,7 +36,7 @@ cd HoodLoader2-master
 sudo make
 ```
 
-### Step 3: Connecting your Pi to your Windows share
+# Step 3: Connecting your Pi to your Windows share
 
 As said at the beginning, you can use the Raspberry Pi as cross-compiler. This might sound stupid, since it has not the fastest processor but its a fairly simple solution if you want to code with Windows.
 
@@ -70,7 +70,7 @@ sudo reboot
 
  You are now able to edit the files with your editor of choice under Windows (for me it's Visual Studio) and compile it with a Raspberry Pi over Ethernet.
 
-### Links:
+# Links:
 *   https://launchpad.net/~pmjdebruijn/+archive/ubuntu/gcc-avr-release
 *   http://www.fourwalledcubicle.com/LUFA.php
 *   https://launchpad.net/~pmjdebruijn/+archive/ubuntu/gcc-avr-release
