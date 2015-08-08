@@ -1,3 +1,5 @@
+*Extracted from the old Wordpress blog.*
+
 For Laptop users here is a small hint: You can get a stable connection to you Raspberry Pi via Ethernet cable if you use your Laptop as Wifi - Ethernet bridge. This makes some other installations in general more easy because you don't have to fiddle with Wlan configuration (especially with net installers like [NOOBS](http://www.raspberrypi.org/help/noobs-setup/)). This may also be used with different devices than the Raspberry Pi, of course.
 
 Go to: Network and Sharing Center -> Change adapter settings -> right click Wifi -> sharing Select both check boxes and the Ethernet adapter you want to use.
