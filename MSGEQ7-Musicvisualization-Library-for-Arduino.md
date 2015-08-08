@@ -37,7 +37,7 @@ The library is not that hard to understand. Have a look at the source and you wi
 Later on i will release another library for LED strip visualization but i still need some time for that due to other projects. Till now it looks amazing. Stay tuned and have a look at my blog.
 <h2>And for those of you who want to see the implementation directly:</h2>
 
-[code language="cpp"]
+```cpp
 void MSGEQ7::read(){//write external variables
   //digitalWrite(_resetPin, HIGH); //resets the IC, optional
   //digitalWrite(_resetPin, LOW);
@@ -64,7 +64,7 @@ void MSGEQ7::read(){//write external variables
   _countRead++; //add counter+1 for next reading value
   if (_countRead==TOTALREADINGS) _countRead=0; //restart counter
 }
-[/code]
+```
 
 Should be self explaining. The stuff around this is just minor. If you are crazy and want to use more than two MSGEQ7 it should be easy to add some more.
 
