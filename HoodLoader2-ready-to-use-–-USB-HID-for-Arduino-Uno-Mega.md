@@ -1,5 +1,7 @@
 *Extracted from the old Wordpress blog.*
 
+![header](pictures/header1.jpg)
+
 I am proud to announce that the <a href="https://github.com/NicoHood/HoodLoader2" target="_blank">new HoodLoader2</a> is ready for use. With HoodLoader2 you can turn your <strong>Arduino Uno/Mega</strong> into <strong>USB devices</strong> such as <strong>Keyboard, Mouse, Gamepads and more</strong>. Click the read more button to get more information.
 
 <!--more-->
