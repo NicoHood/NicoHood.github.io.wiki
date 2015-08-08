@@ -41,7 +41,7 @@ sudo rpi-update
 
 #installation Hyperion
 sudo apt-get install libqtcore4 libqtgui4 libqt4-network libusb-1.0-0 libprotobuf7 ca-certificates
-cd /tmp &amp;&amp; wget -N https://raw.github.com/tvdzwan/hyperion/master/bin/install_hyperion.sh &amp;&amp; sudo sh ./install_hyperion.sh
+cd /tmp && wget -N https://raw.github.com/tvdzwan/hyperion/master/bin/install_hyperion.sh &amp;&amp; sudo sh ./install_hyperion.sh
 
 #copy config from sd card
 sudo cp hyperion.config.json /etc/hyperion.config.json
