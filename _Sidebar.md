@@ -4,3 +4,4 @@
 * [Project Overview](https://github.com/NicoHood?tab=repositories)
   * [HID Project](https://github.com/NicoHood/HID)
   * [HoodLoader2](https://github.com/NicoHood/HoodLoader2)
+* [Support/Contact](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact)
