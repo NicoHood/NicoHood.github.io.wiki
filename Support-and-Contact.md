@@ -1,8 +1,4 @@
-You have multiple options to get in touch with me:
-* Github
-* Tox
-* IRC
-* PGP Email
+You have multiple options to get in touch with me. You can write in **English or German** to me.
 
 ## Github
 **Please do not use the Github issues to ask questions.** Only open bugs there or if you are unsure what your error gives. I will not answer general questions there. Try to read the documentation/wiki first.
@@ -14,7 +10,7 @@ You have multiple options to get in touch with me:
 I am **sometimes** online on IRC. You can reach me via the freenode server, I am mostly online in the `#arduino` channel. Username `NicoHood`. [OTR](https://securityinabox.org/en/guide/pidgin/windows) is appreciated. For an easier encrypted chat setup please use Tox.
 
 ## PGP Email
-If you want to email me, **only PGP mails are accepted**. Any other mail might be read, but not answered. Please put **"SECURE"** as subject, since the subject is not encrypted metadata. You can write in **English or German** to me.
+If you want to email me, **only PGP mails are accepted**. Any other mail might be read, but not answered. Please put **"SECURE"** as subject, since the subject is not encrypted metadata.
 
 How you can setup your E-Mail client with PGP you can read up anywhere on the internet. Here is an example for [Thunderbird](https://support.mozilla.org/en-US/kb/digitally-signing-and-encrypting-messages)
 and [Gmail](http://googleonlinesecurity.blogspot.de/2014/06/making-end-to-end-encryption-easier-to.html).
