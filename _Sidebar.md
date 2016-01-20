@@ -6,3 +6,7 @@
   * [HoodLoader2](https://github.com/NicoHood/HoodLoader2)
   * A lot more todo...
 * [Support/Contact](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact)
+  * [Github](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#github)
+  * [Tox](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#tox)
+  * [IRC](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#irc)
+  * [PGP Email](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#pgp-email)
