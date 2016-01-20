@@ -2,7 +2,6 @@ Here the the archive of the old wordpress blog posts. Most of the information mi
 
 Really outdated posts might get deleted in the future.
 
-* Blog Posts
   * [Arduino - Raspberry Serial Protocol](https://github.com/NicoHood/NicoHood.github.io/wiki/Arduino---Raspberry-Pi-Serial-Communication-Protocol-via-USB-and-C-C)
   * [Bridge Laptop WLAN](https://github.com/NicoHood/NicoHood.github.io/wiki/Bridge-Laptop-Wlan-to-Ethernet-for-Raspberry-Pi)
   * [Compile avr-gcc 4.9.2 for windows](https://github.com/NicoHood/NicoHood.github.io/wiki/Compiling-with-avr-gcc-4.9.2-under-Windows)
