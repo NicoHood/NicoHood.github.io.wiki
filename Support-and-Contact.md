@@ -1,5 +1,5 @@
 You have multiple options to get in touch with me:
-* Github issues
+* Github
 * Tox
 * IRC
 * PGP Email
