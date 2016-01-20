@@ -13,6 +13,7 @@
   * [Arduino sketches](https://github.com/nickgammon/arduino_sketches)
   * [IPod Shuffle Script](https://github.com/nims11/IPod-Shuffle-4g)
 * Linux
+  * [Elementary OS](https://elementary.io/)
   * Arch
   * Raspberry
   * Commands
