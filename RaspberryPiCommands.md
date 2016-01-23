@@ -1,0 +1,154 @@
+Debian
+======
+```
+Username: pi
+Password: raspberry
+Hostname: raspberrypi
+```
+
+### Update
+```
+sudo apt-get update
+sudo apt-get dist-upgrade
+sudo rpi-update
+sudo apt-get autoremove
+```
+
+### Change passwords
+```shell
+sudo passwd root
+sudo passwd pi
+```
+
+### Edit rpi config
+```shell
+sudo nano /boot/config.txt
+```
+
+```
+#DVI Monitor Mode
+hdmi_drive=1
+disable_overscan=1
+
+#Cinch setting
+sdtv_mode=2
+sdtv_aspect=3
+disable_overscan=0
+overscan_left=10
+overscan_right=10
+overscan_top=0
+overscan_bottom=0
+
+#xbmc gpu setting
+gpu_mem=128
+
+#Overclocking Turbo
+arm_freq=1000
+core_freq=500
+sdram_freq=500
+over_voltage=6
+temp_limit=70
+```
+
+###Restart HDMI
+
+```
+tvservice -o
+tvservice -p
+fbset -depth 8
+fbset -depth 16
+xrefresh
+```
+
+###Fix mouse lagg
+```
+sudo nano /boot/cmdline.txt
+
+#add:
+usbhid.mousepoll=0
+```
+
+### Autostart
+```
+sudo nano /etc/rc.local
+```
+
+###Show available versions
+```
+apt-cache policy <package name>
+apt-cache madison <package name>
+```
+
+###Extract .xz
+```
+tar -xf filename.tar.xz
+```
+
+###Remove dir
+```
+rm -r directory
+```
+
+###Upgrade to Jessie
+```
+sed -i 's/wheezy/jessie/' /etc/apt/sources.list
+apt-get update
+apt-get dist-upgrade -y
+```
+
+### Temperature/CPU speed
+```shell
+cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq
+700000
+
+cat /sys/class/thermal/thermal_zone0/temp
+55148
+```
+
+### Clear SD-Card under Windows
+```bash
+diskpart
+list disk
+select disk X
+clean
+```
+
+### Play Audio test file
+```bash
+aplay /usr/share/sounds/alsa/Front_Center.wav
+```
+
+### Use the HW Serial
+```bash
+# HW Serial is enabled by default, open it with a tool on the host
+screen /dev/ttyUSB0 115200
+
+# To make the terminal fit to your screen you can use xterm
+sudo apt-get install xterm
+resize
+
+# Or manually resize the screen
+stty rows 50 cols 132
+
+# To add colors set the TERM variable
+# You can also put this into ~/.bashrc
+TERM=linux
+export TERM
+```
+
+### Resize Filesystem
+
+```bash
+sudo fdisk /dev/mmcblk0
+p
+d
+2
+n
+p
+2
+enter
+enter
+w
+sudo reboot
+sudo resize2fs /dev/mmcblk0p2
+```
