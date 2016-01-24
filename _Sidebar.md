@@ -16,6 +16,7 @@
   * [Elementary OS](https://elementary.io/)
   * Arch
   * [Raspberry](https://github.com/NicoHood/NicoHood.github.io/wiki/RaspberryPi-Commands)
+  * [Atom](https://github.com/NicoHood/NicoHood.github.io/wiki/Atom)
   * Commands
   * Links
 * [Support/Contact](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact)
