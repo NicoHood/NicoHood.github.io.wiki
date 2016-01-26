@@ -4,9 +4,9 @@
 * [Project Overview](https://github.com/NicoHood?tab=repositories)
   * [HID Project](https://github.com/NicoHood/HID)
   * [HoodLoader2](https://github.com/NicoHood/HoodLoader2)
-  * A lot more todo...
-* Projects contributed to
   * [Arduino IDE for ARM](https://github.com/arduino/Arduino/pull/4457)
+  * A lot more to add...
+* Projects contributed to
   * [Arduino](https://github.com/arduino/Arduino)
   * [LUFA](https://github.com/abcminiuser/lufa)
   * [Hyperion](https://github.com/tvdzwan/hyperion)
