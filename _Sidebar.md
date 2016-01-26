@@ -6,6 +6,7 @@
   * [HoodLoader2](https://github.com/NicoHood/HoodLoader2)
   * A lot more todo...
 * Projects contributed to
+  * [Arduino IDE for ARM](https://github.com/arduino/Arduino/pull/4457#issuecomment-174879721)
   * [Arduino](https://github.com/arduino/Arduino)
   * [LUFA](https://github.com/abcminiuser/lufa)
   * [Hyperion](https://github.com/tvdzwan/hyperion)
