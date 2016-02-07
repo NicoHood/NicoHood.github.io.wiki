@@ -4,15 +4,16 @@
 * [Project Overview](https://github.com/NicoHood?tab=repositories)
   * [HID Project](https://github.com/NicoHood/HID)
   * [HoodLoader2](https://github.com/NicoHood/HoodLoader2)
-  * [Arduino IDE for ARM](https://github.com/arduino/Arduino/pull/4457)
   * A lot more to add...
 * Projects contributed to
   * [Arduino](https://github.com/arduino/Arduino)
+  * [Arduino IDE for ARM](https://github.com/arduino/Arduino/pull/4457)
   * [LUFA](https://github.com/abcminiuser/lufa)
   * [Hyperion](https://github.com/tvdzwan/hyperion)
   * [FastLED](https://github.com/FastLED/FastLED)
   * [Arduino sketches](https://github.com/nickgammon/arduino_sketches)
   * [IPod Shuffle Script](https://github.com/nims11/IPod-Shuffle-4g)
+  * [NOOBs](https://github.com/raspberrypi/noobs)
 * Linux
   * [Elementary OS](https://elementary.io/)
   * Arch
