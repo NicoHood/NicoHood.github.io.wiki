@@ -1,10 +1,18 @@
 * [Home](https://github.com/NicoHood/NicoHood.github.io/wiki)
 * [Website](http://www.nicohood.de)
 * [Blog Posts](https://github.com/NicoHood/NicoHood.github.io/wiki/Blog-Posts)
-* [Project Overview](https://github.com/NicoHood?tab=repositories)
+* [Projects Overview](https://github.com/NicoHood?tab=repositories)
   * [HID Project](https://github.com/NicoHood/HID)
   * [HoodLoader2](https://github.com/NicoHood/HoodLoader2)
-  * A lot more to add...
+  * [(old) HoodLoader](https://github.com/NicoHood/Hoodloader)
+  * [IRLremote](https://github.com/NicoHood/IRLremote)
+  * [Nintendo](https://github.com/NicoHood/Nintendo)
+  * [PinChangeInterrupt](https://github.com/NicoHood/PinChangeInterrupt)
+  * [MSGEQ7](https://github.com/NicoHood/MSGEQ7)
+  * [Analog Touch](https://github.com/NicoHood/AnalogTouch)
+  * [RCL Switch](https://github.com/NicoHood/RCLSwitch)
+  * [NHP](https://github.com/NicoHood/NicoHoodProtocol)
+  * [Arduino Lego Case](https://github.com/NicoHood/Arduino-Lego-Case)
 * Projects contributed to
   * [Arduino](https://github.com/arduino/Arduino)
   * [Arduino IDE for ARM](https://github.com/arduino/Arduino/pull/4457)
@@ -14,6 +22,7 @@
   * [Arduino sketches](https://github.com/nickgammon/arduino_sketches)
   * [IPod Shuffle Script](https://github.com/nims11/IPod-Shuffle-4g)
   * [NOOBs](https://github.com/raspberrypi/noobs)
+  * [Watterott HDMI Display](https://github.com/watterott/HDMI-Display)
 * Linux
   * [Elementary OS](https://elementary.io/)
   * Arch
