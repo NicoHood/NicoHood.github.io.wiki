@@ -1,6 +1,11 @@
 * [Home](https://github.com/NicoHood/NicoHood.github.io/wiki)
 * [Website](http://www.nicohood.de)
-* [Blog Posts](https://github.com/NicoHood/NicoHood.github.io/wiki/Blog-Posts)
+* [Old Blog Posts](https://github.com/NicoHood/NicoHood.github.io/wiki/Blog-Posts)
+* [Support/Contact](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact)
+  * [Github](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#github)
+  * [Tox](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#tox)
+  * [IRC](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#irc)
+  * [PGP Email](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#pgp-email)
 * [Projects Overview](https://github.com/NicoHood?tab=repositories)
   * [HID Project](https://github.com/NicoHood/HID)
   * [HoodLoader2](https://github.com/NicoHood/HoodLoader2)
@@ -30,8 +35,3 @@
   * [Atom](https://github.com/NicoHood/NicoHood.github.io/wiki/Atom)
   * Commands
   * Links
-* [Support/Contact](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact)
-  * [Github](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#github)
-  * [Tox](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#tox)
-  * [IRC](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#irc)
-  * [PGP Email](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#pgp-email)
