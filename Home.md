@@ -9,4 +9,4 @@ Its more a personal collection of notes which I just want to share.
 
 If this webspace ever goes offline, please refer to www.NicoHood.de to get the latest information about my projects.
 
-**[Contact](Support-and-Contact)**
+**[>>> Contact me <<<](Support-and-Contact)**
