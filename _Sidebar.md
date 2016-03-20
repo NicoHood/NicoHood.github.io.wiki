@@ -16,6 +16,7 @@
   * [MSGEQ7](https://github.com/NicoHood/MSGEQ7)
   * [Analog Touch](https://github.com/NicoHood/AnalogTouch)
   * [RCL Switch](https://github.com/NicoHood/RCLSwitch)
+  * [AVR Development Environment Script](https://github.com/NicoHood/AVR-Development-Environment-Script)
   * [NHP](https://github.com/NicoHood/NicoHoodProtocol)
   * [Arduino Lego Case](https://github.com/NicoHood/Arduino-Lego-Case)
 * Projects contributed to
@@ -26,6 +27,7 @@
   * [FastLED](https://github.com/FastLED/FastLED)
   * [Arduino sketches](https://github.com/nickgammon/arduino_sketches)
   * [IPod Shuffle Script](https://github.com/nims11/IPod-Shuffle-4g)
+  * [Mooltipass](https://github.com/limpkin/mooltipass)
   * [NOOBs](https://github.com/raspberrypi/noobs)
   * [Watterott HDMI Display](https://github.com/watterott/HDMI-Display)
 * Linux
