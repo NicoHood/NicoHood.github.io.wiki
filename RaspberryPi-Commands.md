@@ -118,6 +118,33 @@ clean
 aplay /usr/share/sounds/alsa/Front_Center.wav
 ```
 
+### Stream Music from one device to another
+Works in both directions. Don't use Multicast/RTP. No restart required.
+```bash
+# Both
+sudo apt-get install pavucontrol paprefs pulseaudio
+
+# Receiver
+paprefs
+Enable network access to local sound devices (check all suboptions)
+
+# Sender
+paprefs
+Make discoverable PulseAudio network sound devices locally available
+pavucontrol
+# Wait for the Receiver to show up
+Select receiver output as Output (You might only be able to set it as fallback)
+# Test config
+aplay /usr/share/sounds/alsa/Front_Center.wav
+# Kodi
+Settings->System->Audio->Audio output device->ALSA
+Settings->System->Audio->Output configuration->Fixed
+```
+
+Optional Infos (not essentially required)
+* https://wiki.archlinux.org/index.php/PulseAudio/Configuration
+* http://www.overclock.net/a/how-to-get-the-best-sound-with-and-properly-configure-pulseaudio
+
 ### Use the HW Serial
 ```bash
 # HW Serial is enabled by default, open it with a tool on the host
