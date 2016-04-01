@@ -1,4 +1,4 @@
-Here the the archive of the old wordpress blog posts. Most of the information might be outdated. All Projects can still be found on my github page, with the most up to date information in the readme or wiki!
+Here is the archive of the old wordpress blog posts. Most of the information might be outdated. All Projects can still be found on my github page, with the most up to date information in the readme or wiki!
 
 Really outdated posts might get deleted in the future.
 
