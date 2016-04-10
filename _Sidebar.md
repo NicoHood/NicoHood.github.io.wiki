@@ -22,12 +22,13 @@
 * Projects contributed to
   * [Arduino](https://github.com/arduino/Arduino)
   * [Arduino IDE for ARM](https://github.com/arduino/Arduino/pull/4457)
-  * [LUFA](https://github.com/abcminiuser/lufa)
-  * [Hyperion](https://github.com/tvdzwan/hyperion)
-  * [FastLED](https://github.com/FastLED/FastLED)
-  * [Arduino sketches](https://github.com/nickgammon/arduino_sketches)
   * [IPod Shuffle Script](https://github.com/nims11/IPod-Shuffle-4g)
   * [Mooltipass](https://github.com/limpkin/mooltipass)
+  * [LUFA](https://github.com/abcminiuser/lufa)
+  * [Hyperion](https://github.com/tvdzwan/hyperion)
+  * [DMBS](https://github.com/abcminiuser/dmbs)
+  * [FastLED](https://github.com/FastLED/FastLED)
+  * [Arduino sketches](https://github.com/nickgammon/arduino_sketches)
   * [NOOBs](https://github.com/raspberrypi/noobs)
   * [Watterott HDMI Display](https://github.com/watterott/HDMI-Display)
 * Linux
