@@ -10,7 +10,9 @@ Hostname: raspberrypi
 ```
 sudo apt-get update
 sudo apt-get dist-upgrade
-sudo rpi-update
+
+# Normally not required!
+BRANCH=next sudo rpi-update
 sudo apt-get autoremove
 ```
 
@@ -79,14 +81,9 @@ apt-cache policy <package name>
 apt-cache madison <package name>
 ```
 
-###Extract .xz
+###Extract Archives
 ```
 tar -xf filename.tar.xz
-```
-
-###Remove dir
-```
-rm -r directory
 ```
 
 ###Upgrade to Jessie
