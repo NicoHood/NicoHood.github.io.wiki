@@ -28,11 +28,11 @@ sudo nano /boot/config.txt
 ```
 
 ```
-#DVI Monitor Mode
+# DVI Monitor Mode
 hdmi_drive=1
 disable_overscan=1
 
-#Cinch setting
+# Cinch setting
 sdtv_mode=2
 sdtv_aspect=3
 disable_overscan=0
@@ -41,10 +41,10 @@ overscan_right=10
 overscan_top=0
 overscan_bottom=0
 
-#xbmc gpu setting
+# xbmc gpu setting
 gpu_mem=128
 
-#Overclocking Turbo
+# Overclocking Turbo
 arm_freq=1000
 core_freq=500
 sdram_freq=500
@@ -52,8 +52,7 @@ over_voltage=6
 temp_limit=70
 ```
 
-###Restart HDMI
-
+### Restart HDMI
 ```
 tvservice -o
 tvservice -p
@@ -62,11 +61,11 @@ fbset -depth 16
 xrefresh
 ```
 
-###Fix mouse lagg
+### Fix mouse lagg
 ```
 sudo nano /boot/cmdline.txt
 
-#add:
+# Add:
 usbhid.mousepoll=0
 ```
 
@@ -75,18 +74,13 @@ usbhid.mousepoll=0
 sudo nano /etc/rc.local
 ```
 
-###Show available versions
+### Show available versions
 ```
 apt-cache policy <package name>
 apt-cache madison <package name>
 ```
 
-###Extract Archives
-```
-tar -xf filename.tar.xz
-```
-
-###Upgrade to Jessie
+### Upgrade to Jessie
 ```
 sed -i 's/wheezy/jessie/' /etc/apt/sources.list
 apt-get update
@@ -142,7 +136,7 @@ Optional Infos (not essentially required)
 * https://wiki.archlinux.org/index.php/PulseAudio/Configuration
 * http://www.overclock.net/a/how-to-get-the-best-sound-with-and-properly-configure-pulseaudio
 
-### Use the HW Serial
+### Use HW Serial
 ```bash
 # HW Serial is enabled by default, open it with a tool on the host
 screen /dev/ttyUSB0 115200
@@ -161,18 +155,9 @@ export TERM
 ```
 
 ### Resize Filesystem
-
 ```bash
 sudo fdisk /dev/mmcblk0
-p
-d
-2
-n
-p
-2
-enter
-enter
-w
+p, d, 2, n, p, 2, enter, enter, w
 sudo reboot
 sudo resize2fs /dev/mmcblk0p2
 ```
