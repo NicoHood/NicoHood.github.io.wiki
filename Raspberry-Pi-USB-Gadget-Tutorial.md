@@ -1,4 +1,4 @@
-It is recommended to use a serial adapter to connect to the raspberry. That makes it a lot easier to debug the usb port while it is in device mode. Here are [some tips on how to use the serial](https://github.com/NicoHood/NicoHood.github.io/wiki/RaspberryPi-Commands#use-hw-serial). [Also see the Arch Wiki](https://wiki.archlinux.org/index.php/working_with_the_serial_console)
+It is recommended to use a serial adapter to connect to the raspberry. That makes it a lot easier to debug the usb port while it is in device mode. Here are [some tips on how to use the serial](https://github.com/NicoHood/NicoHood.github.io/wiki/RaspberryPi-Commands#use-hw-serial). Also see the [Arch Wiki](https://wiki.archlinux.org/index.php/working_with_the_serial_console)
 
 However I still have an issue to input more chars than the terminal width. This post describes it, but i cannot solve it. https://askubuntu.com/questions/24358/how-do-i-get-long-command-lines-to-wrap-to-the-next-line
 
