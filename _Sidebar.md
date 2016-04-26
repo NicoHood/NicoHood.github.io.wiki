@@ -35,6 +35,7 @@
   * [Elementary OS](https://elementary.io/)
   * Arch
   * [Raspberry](https://github.com/NicoHood/NicoHood.github.io/wiki/RaspberryPi-Commands)
+    * [USB-Gadget](https://github.com/NicoHood/NicoHood.github.io/wiki/Raspberry-Pi-USB-Gadget-Tutorial)
   * [Atom](https://github.com/NicoHood/NicoHood.github.io/wiki/Atom)
   * Commands
   * Links
