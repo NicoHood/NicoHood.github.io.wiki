@@ -11,16 +11,10 @@ sudo reboot
 
 # Update raspbian
 sudo apt-get update
-
-# Speed up dist-upgrade if you dont need those tools
-sudo apt-get purge wolfram-engine
-sudo apt-get purge sonic-pi
-sudo apt-get autoremove
-
 sudo apt-get dist-upgrade
 sudo reboot
 
-#install new kernel with OTG support
+# Install new kernel with OTG support
 sudo BRANCH=next rpi-update
 sudo reboot
 
