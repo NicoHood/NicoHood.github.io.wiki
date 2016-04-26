@@ -62,3 +62,4 @@ Other useful Links:
 * [Github issue discussion](https://github.com/raspberrypi/linux/pull/1239#issuecomment-170055807)
 * [Building a pi kernel](https://www.raspberrypi.org/documentation/linux/kernel/building.md)
 * [This github issue/pr](https://github.com/raspberrypi/linux/pull/1239#issuecomment-170220201)
+* [Cut the zero Ohm resistor](https://github.com/raspberrypi/linux/issues/1212#issuecomment-208219343)
