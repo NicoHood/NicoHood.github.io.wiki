@@ -75,6 +75,13 @@ sudo nano /boot/cmdline.txt
 usbhid.mousepoll=0
 ```
 
+### Hardware Random Number Generator
+```
+sudo apt-get install rng-tools
+echo "bcm2708-rng" | sudo tee -a /etc/modules
+sudo reboot
+```
+
 ### Autostart
 ```
 sudo nano /etc/rc.local
