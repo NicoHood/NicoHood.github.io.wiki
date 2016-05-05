@@ -96,3 +96,10 @@ dhcp-range=192.168.42.100,192.168.42.150,12h
 net.ipv4.ip_forward=1
 net.ipv6.conf.all.forwarding=1
 ```
+
+### Links
+* https://learn.adafruit.com/setting-up-a-raspberry-pi-as-a-wifi-access-point?view=all
+* https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/
+* http://elinux.org/RPI-Wireless-Hotspot
+* http://www.heise.de/ct/ausgabe/2016-10-Raspberry-Pi-als-Hacking-Werkzeug-fuer-SSL-und-Man-in-the-Middle-Angriffe-3184891.html
+* http://www.heise.de/ct/ausgabe/2016-10-Raspberry-Pi-als-Hacking-Werkzeug-fuer-SSL-und-Man-in-the-Middle-Angriffe-3184891.html
