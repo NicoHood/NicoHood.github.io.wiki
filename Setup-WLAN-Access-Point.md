@@ -101,13 +101,16 @@ net.ipv6.conf.all.forwarding=1
 ## Generate new password + QR code every day
 ```bash
 sudo apt-get install qrencode python-kivy
-sudo nano /usr/local/bin/wlankeygen
+nano /usr/local/bin/wlankeygen
+sudo chmod 744 /usr/local/bin/wlankeygen
 sudo crontab -e
+nano /usr/local/bin/guestwlan.py
+nano /usr/local/bin/guestwlan.kv
 ```
 
 
 #### /usr/local/bin/wlankeygen
-```
+```bash
 #!/bin/bash
 
 # Make sure only root can run our script
@@ -135,6 +138,7 @@ qrencode -t PNG -o /var/guestwlan/android.png -s 4 "WIFI:T:WPA;S:${ssid};P:${WLA
 qrencode -t PNG -o /var/guestwlan/windows.png -s 4 "WIFI;T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
 
 # IOS requires a hosted webpage which I do not want to host
+# TODO generate a QR with a textfield that can be copied?
 #sed -e "s/<string>wlanpsk/<string>${WLANPSK}/" /var/www/html/gaestewlan.mobileconfig.in > /var/www/html/${WLANPSK}.mobileconfig
 #qrencode -t PNG -o /var/guestwlan/ios.png -s 4 "http://my.example.com/${WLANPSK}.mobileconfig"
 ```
