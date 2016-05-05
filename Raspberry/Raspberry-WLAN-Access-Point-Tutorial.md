@@ -6,6 +6,7 @@ sudo apt-get install hostapd dnsmasq iptables-persistent
 # Edit config files (samples below)
 sudo nano /etc/network/interfaces
 sudo nano /etc/hostapd/hostapd.conf
+sudo chmod 600 /etc/hostapd/hostapd.conf
 sudo nano /etc/dnsmasq.d/dnsmasq.conf
 sudo nano /etc/sysctl.d/50-hostapd.conf
 
