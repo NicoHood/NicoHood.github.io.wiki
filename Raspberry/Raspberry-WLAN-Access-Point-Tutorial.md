@@ -101,9 +101,11 @@ net.ipv6.conf.all.forwarding=1
 
 ## Generate new password + QR code every day
 ```bash
-sudo apt-get install qrencode python-kivy
+sudo apt-get install qrencode python-kivy rng-tools
+echo "bcm2708-rng" | sudo tee -a /etc/modules
 nano /usr/local/bin/wlankeygen
 sudo chmod 744 /usr/local/bin/wlankeygen
+sudo mkdir /var/guestwlan
 sudo crontab -e
 nano /usr/local/bin/guestwlan.py
 nano /usr/local/bin/guestwlan.kv
@@ -121,11 +123,13 @@ if [[ $EUID -ne 0 ]]; then
 fi
 
 # Generate new wlan password and safe it
-WLANPSK=$(dd if=/dev/urandom count=1 status=none|tr -d -c 'a-zA-Z0-9'|cut -b1-32)
+WLANPSK=$(dd if=/dev/random count=1 status=none iflag=fullblock | tr -d -c 'a-zA-Z0-9'|cut -b1-32)
 sed -ie "s/wpa_passphrase=.*/wpa_passphrase=${WLANPSK}/" /etc/hostapd/hostapd.conf
 service hostapd reload
 
 # Read in current setting
+# Attention! eval is dangerous if hostapd.conf file can be modified from another user!
+# This script is run as root, so one could use 'ssid="nothing" reboot'
 eval $(grep "^ssid=" /etc/hostapd/hostapd.conf)
 eval $(grep "^ignore_broadcast_ssid=" /etc/hostapd/hostapd.conf)
 hidden="false"
