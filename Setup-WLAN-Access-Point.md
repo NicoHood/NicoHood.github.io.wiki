@@ -73,8 +73,8 @@ rsn_pairwise=CCMP
 # Accept all MAC addresses
 macaddr_acl=0
 
-# Require clients to know the network name (0)
-ignore_broadcast_ssid=1
+# Require clients to know the network name
+#ignore_broadcast_ssid=0
 
 # Enable WMM (QoS)
 wmm_enabled=1
