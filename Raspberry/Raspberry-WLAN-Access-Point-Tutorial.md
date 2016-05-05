@@ -133,7 +133,7 @@ service hostapd reload
 eval $(grep "^ssid=" /etc/hostapd/hostapd.conf)
 eval $(grep "^ignore_broadcast_ssid=" /etc/hostapd/hostapd.conf)
 hidden="false"
-if [ ${ignore_broadcast_ssid} -eq 0 ]
+if [ "${ignore_broadcast_ssid}" == "0" ]
 then
     hidden="true"
 fi
