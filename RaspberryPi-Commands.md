@@ -20,6 +20,12 @@ sudo apt-get autoremove
 ```shell
 sudo passwd root
 sudo passwd pi
+
+# Use a password for entering sudo
+sudo visudo
+
+# Comment out the line:
+pi ALL=(ALL) NOPASSWD: ALL
 ```
 
 ### Edit rpi config
