@@ -1,4 +1,4 @@
-### Installation Instructions
+## Installation Instructions
 ```bash
 # Install dependencies
 sudo apt-get install hostapd dnsmasq iptables-persistent
@@ -98,7 +98,7 @@ net.ipv6.conf.all.forwarding=1
 ```
 
 
-### Generate new password + QR code every day
+## Generate new password + QR code every day
 ```bash
 sudo apt-get install qrencode python-kivy
 sudo nano /usr/local/bin/wlankeygen
