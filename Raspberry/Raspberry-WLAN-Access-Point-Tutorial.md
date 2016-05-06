@@ -122,9 +122,8 @@ if [[ $EUID -ne 0 ]]; then
    exit 1
 fi
 
-# Generate new wlan password and safe it
-# TODO some special chars might make sed not work.
-WLANPSK=$(</dev/random tr -dc 'a-zA-Z0-9!#$%&()[]{}_=+<>@,.?*-'| head -c 64 )
+# Generate new wlan password and safe it. Don't use special chars to make it simpler
+WLANPSK=$(</dev/random tr -dc 'a-zA-Z0-9'| head -c 64 )
 sed -ie "s/wpa_passphrase=.*/wpa_passphrase=${WLANPSK}/" /etc/hostapd/hostapd.conf
 service hostapd reload
 
