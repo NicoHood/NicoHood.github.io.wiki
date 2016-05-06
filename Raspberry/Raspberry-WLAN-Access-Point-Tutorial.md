@@ -101,7 +101,7 @@ net.ipv6.conf.all.forwarding=1
 
 ## Generate new password + QR code every day
 ```bash
-sudo apt-get install qrencode python-kivy rng-tools
+sudo apt-get install qrencode python-kivy rng-tools python-configobj
 echo "bcm2708-rng" | sudo tee -a /etc/modules
 nano /usr/local/bin/wlankeygen
 sudo chmod 744 /usr/local/bin/wlankeygen
@@ -123,7 +123,8 @@ if [[ $EUID -ne 0 ]]; then
 fi
 
 # Generate new wlan password and safe it
-WLANPSK=$(dd if=/dev/random count=1 status=none iflag=fullblock | tr -d -c 'a-zA-Z0-9'|cut -b1-64)
+# TODO some special chars might make sed not work.
+WLANPSK=$(</dev/random tr -dc 'a-zA-Z0-9!#$%&()[]{}_=+<>@,.?*-'| head -c 64 )
 sed -ie "s/wpa_passphrase=.*/wpa_passphrase=${WLANPSK}/" /etc/hostapd/hostapd.conf
 service hostapd reload
 
