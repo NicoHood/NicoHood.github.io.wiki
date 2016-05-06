@@ -174,3 +174,22 @@ p, d, 2, n, p, 2, enter, enter, w
 sudo reboot
 sudo resize2fs /dev/mmcblk0p2
 ```
+
+### NFS
+```bash
+# Server:
+sudo apt-get install nfs-common nfs-kernel-server
+sudo mkdir -p /srv/nfs4/
+sudo chmod 777 /srv/nfs4/ 
+sudo nano /etc/exports 
+/srv/nfs4/ 192.168.178.0/24(rw,sync,no_subtree_check)
+sudo systemctl start rpcbind.service
+sudo systemctl enable rpcbind.service
+sudo exportfs
+sudo systemctl restart nfs-kernel-server
+sudo systemctl status nfs-kernel-server
+
+# Client:
+sudo mount raspberrypi.local:/srv/nfs4 /mnt
+sudo umount /mnt
+```
