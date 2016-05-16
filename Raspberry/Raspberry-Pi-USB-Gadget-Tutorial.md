@@ -5,24 +5,8 @@ However I still have an issue to input more chars than the terminal width. This 
 Using USB OTG (starting with a fresh jessie full image, lite could also work):
 
 ```bash
-# First expand the filesystem and deactivate desktop boot if you dont need it.
-sudo raspi-config
-sudo reboot
-
-# Update raspbian
-sudo apt-get update
-sudo apt-get dist-upgrade
-sudo reboot
-
-# Install new kernel with OTG support
-sudo BRANCH=next rpi-update
-sudo reboot
-
 # This is required in the config.txt to enable usb device mode
 echo "dtoverlay=dwc2" | sudo tee -a /boot/config.txt
-
-# The new kernel causes sd card errors for me, so i use the old sd card driver
-echo "dtoverlay=mmc" | sudo tee -a /boot/config.txt
 
 # Now reboot and see if the pi still boots up with those settings (no gadget loaded yet)
 sudo reboot
