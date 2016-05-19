@@ -54,7 +54,7 @@ sync
 ### Enter password from remote
 ```bash
 sudo apt-get install dropbear
-sudo update-initramfs -u
+sudo mkinitramfs -o /boot/initramfs.gz
 
 # Get ssh key and save it on your linux pc in a file "key"
 sudo cat /etc/initramfs-tools/root/.ssh/id_rsa
@@ -64,8 +64,8 @@ ssh root@192.168.178.100 -i key
 sudo nano /etc/initramfs-tools/root/.ssh/authorized_keys
 command="/scripts/local-top/cryptroot && kill -9 `ps | grep -m 1 'cryptroot' | cut -d ' ' -f 3`"
 
-# Regenerate initramfs again
-sudo update-initramfs -u
+# Regenerate initramfs
+sudo mkinitramfs -o /boot/initramfs.gz
 
 # Note current ip
 ifconfig
