@@ -63,14 +63,15 @@ sudo cat /etc/initramfs-tools/root/.ssh/id_rsa
 
 # Kill cryptroot before starting ssh
 sudo nano /etc/initramfs-tools/root/.ssh/authorized_keys
-command="/scripts/local-top/cryptroot && kill -9 `ps | grep -m 1 'cryptroot' | cut -d ' ' -f 3`"
+# Add before ssh-rsa (all one line!)
+command="/scripts/local-top/cryptroot && kill -9 `ps | grep -m 1 'cryptroot' | cut -d ' ' -f 3` && exit"
 
 # Wait for usb devices (ethernet) to show up, otherwise dropbear will exit
 sudo nano /usr/share/initramfs-tools/scripts/init-premount/dropbear
 # Change to the following
 usbdelay=1
-echo "Waiting $(usbdelay) seconds for USB to wake"
-sleep $(usbdelay)
+echo "Waiting $usbdelay seconds for USB to wake"
+sleep $usbdelay
 configure_networking &
 
 # Regenerate initramfs
