@@ -53,6 +53,7 @@ sync
 
 ### Enter password from remote
 ```bash
+# Install a simple ssh server for the initramfs and generate a special key pair
 sudo apt-get install dropbear
 sudo mkinitramfs -o /boot/initramfs.gz
 
