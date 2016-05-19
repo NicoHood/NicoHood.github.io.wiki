@@ -51,6 +51,30 @@ sync
 # Boot your raspberry and enter password at boot
 ```
 
+### Enter password from remote
+```bash
+sudo apt-get install dropbear
+sudo update-initramfs -u
+
+# Get ssh key and save it on your linux pc in a file "key"
+sudo cat /etc/initramfs-tools/root/.ssh/id_rsa
+ssh root@192.168.178.100 -i key
+
+# Kill cryptroot before starting ssh
+sudo nano /etc/initramfs-tools/root/.ssh/authorized_keys
+command="/scripts/local-top/cryptroot && kill -9 `ps | grep -m 1 'cryptroot' | cut -d ' ' -f 3`"
+
+# Regenerate initramfs again
+sudo update-initramfs -u
+
+# Note current ip
+ifconfig
+sudo reboot
+
+# Try to ssh from another pc
+ssh root@192.168.178.23 -i key
+```
+
 ### Links
 * https://www.offensive-security.com/kali-linux/raspberry-pi-luks-disk-encryption/
 * https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=102103
