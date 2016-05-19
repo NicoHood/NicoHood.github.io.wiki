@@ -1,0 +1,52 @@
+```bash
+# Install luks dependencies
+sudo apt-get update
+sudo apt-get install cryptsetup lvm2 busybox
+sudo reboot
+
+# Add to config.txt
+sudo nano /boot/config.txt
+initramfs initramfs.gz followkernel
+
+# Change and add to cmdline.txt
+sudo nano /boot/cmdline.txt
+root=/dev/mapper/crypt cryptdevice=/dev/mmcblk0p2:crypt
+
+# Change in fstab
+sudo nano /etc/fstab
+/dev/mapper/crypt  /               ext4    defaults,noatime  0       1
+
+# Add to crypttab (use tabs, not spaces!)
+sudo nano /etc/crypttab
+crypt   /dev/mmcblk0p2   none   luks
+
+# Create fake luks filesystem to include cryptsetup into initramsfs
+dd if=/dev/zero of=/tmp/fakeroot.img bs=1M count=20
+cryptsetup luksFormat /tmp/fakeroot.img
+YES password password
+sudo cryptsetup luksOpen /tmp/fakeroot.img crypt
+sudo mkfs.ext4 /dev/mapper/crypt
+
+# Create initramfs. Check for warnings and also make sure cryptsetup is included!
+sudo mkinitramfs -o /boot/initramfs.gz
+lsinitramfs /boot/initramfs.gz | grep cryptsetup 
+
+# Shutdown the raspberry pi and plug the sd card into your linux PC
+sudo init 0
+
+# Mount the 2nd partition with your PC and backup the data
+sudo tar -czf rpibackup.tar.gz --one-file-system -C /media/user/sdcardroot/
+
+# Open the gnome disks utility and delete the 2nd partition.
+# Create a new luks + ext4 partition in the old space named "crypt"
+
+# Mount the new encrypted partition and restore backup
+sudo tar -xpf rpibackup.tar.gz -C /media/user/crypt/
+sync
+
+# Boot your raspberry and enter password at boot
+```
+
+### Links
+* https://www.offensive-security.com/kali-linux/raspberry-pi-luks-disk-encryption/
+* https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=102103
