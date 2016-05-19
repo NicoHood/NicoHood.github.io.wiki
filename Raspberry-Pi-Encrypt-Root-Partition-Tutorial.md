@@ -39,6 +39,7 @@ lsinitramfs /boot/initramfs.gz | grep cryptsetup
 sudo init 0
 
 # Mount the 2nd partition with your PC and backup the data
+# TODO check if a raw copy of the filesystem also works (see last link below)
 sudo tar -czf rpibackup.tar.gz --one-file-system -C /media/user/sdcardroot/
 
 # Open the gnome disks utility and delete the 2nd partition.
