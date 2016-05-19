@@ -59,7 +59,6 @@ sudo mkinitramfs -o /boot/initramfs.gz
 
 # Get ssh key and save it on your linux pc in a file "key"
 sudo cat /etc/initramfs-tools/root/.ssh/id_rsa
-ssh root@192.168.178.100 -i key
 
 # Kill cryptroot before starting ssh
 sudo nano /etc/initramfs-tools/root/.ssh/authorized_keys
@@ -79,7 +78,7 @@ ifconfig
 sudo reboot
 
 # Try to ssh from another pc
-ssh root@192.168.178.23 -i key
+ssh root@192.168.178.100 -i key
 ```
 
 ### Links
