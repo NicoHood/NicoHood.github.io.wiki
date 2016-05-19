@@ -64,6 +64,12 @@ ssh root@192.168.178.100 -i key
 sudo nano /etc/initramfs-tools/root/.ssh/authorized_keys
 command="/scripts/local-top/cryptroot && kill -9 `ps | grep -m 1 'cryptroot' | cut -d ' ' -f 3`"
 
+# Wait for usb devices (ethernet) to show up, otherwise dropbear will exit
+sudo nano /usr/share/initramfs-tools/scripts/init-premount/dropbear
+echo "Waiting 5 seconds for USB to wake"
+sleep 1
+configure_networking &
+
 # Regenerate initramfs
 sudo mkinitramfs -o /boot/initramfs.gz
 
