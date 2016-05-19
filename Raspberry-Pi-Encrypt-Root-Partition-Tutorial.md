@@ -52,7 +52,7 @@ sync
 # Boot your raspberry and enter password at boot
 ```
 
-### Enter password from remote
+### Enter password via ssh
 ```bash
 # Install a simple ssh server for the initramfs and generate a special key pair
 sudo apt-get install dropbear
