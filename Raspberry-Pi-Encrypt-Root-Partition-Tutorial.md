@@ -79,3 +79,4 @@ ssh root@192.168.178.23 -i key
 * https://www.offensive-security.com/kali-linux/raspberry-pi-luks-disk-encryption/
 * https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=102103
 * https://www.raspberrypi.org/forums/viewtopic.php?f=66&t=130268
+* http://paxswill.com/blog/2013/11/04/encrypted-raspberry-pi/
