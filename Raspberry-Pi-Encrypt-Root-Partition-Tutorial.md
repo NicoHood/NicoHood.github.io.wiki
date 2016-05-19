@@ -1,3 +1,7 @@
+This tutorial describes how to encrypt the root partition of a raspberry pi.
+This can be used with an already setup system. Please backup your data completely before you try.
+The password then needs to be entered at every boot like on an Ubuntu system for example.
+
 ```bash
 # Install luks dependencies
 sudo apt-get update
@@ -50,3 +54,4 @@ sync
 ### Links
 * https://www.offensive-security.com/kali-linux/raspberry-pi-luks-disk-encryption/
 * https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=102103
+* https://www.raspberrypi.org/forums/viewtopic.php?f=66&t=130268
