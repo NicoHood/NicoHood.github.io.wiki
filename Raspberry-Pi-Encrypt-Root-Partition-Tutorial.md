@@ -66,6 +66,7 @@ command="/scripts/local-top/cryptroot && kill -9 `ps | grep -m 1 'cryptroot' | c
 
 # Wait for usb devices (ethernet) to show up, otherwise dropbear will exit
 sudo nano /usr/share/initramfs-tools/scripts/init-premount/dropbear
+# Change the following
 usbdelay=1
 echo "Waiting $(usbdelay) seconds for USB to wake"
 sleep $(usbdelay)
