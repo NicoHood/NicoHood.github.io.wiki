@@ -207,5 +207,5 @@ sudo smbpasswd -a pi
 [pi]
 path = /home/pi
 writeable = yes
-guest ok  = yes
+guest ok  = no
 ```
