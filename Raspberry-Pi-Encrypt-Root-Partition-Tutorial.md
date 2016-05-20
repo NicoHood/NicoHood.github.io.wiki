@@ -85,6 +85,15 @@ sudo reboot
 ssh root@192.168.178.100 -i key
 ```
 
+### Miscellaneous
+
+If you want to auto mount other encrypted hdds you can now safely store the password on the raspberry pis root.
+However you will first get an error `error storing passphrase in keyring (the name org.freedesktop.secrets was not provided by any service files)`.
+To solve this install:
+```bash
+sudo apt-get install gnome-keyring
+```
+
 ### Links
 * https://www.offensive-security.com/kali-linux/raspberry-pi-luks-disk-encryption/
 * https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=102103
