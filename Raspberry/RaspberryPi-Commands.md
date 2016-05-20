@@ -27,6 +27,11 @@ sudo visudo
 pi ALL=(ALL) NOPASSWD: ALL
 ```
 
+### Tools
+```bash
+sudo apt-get install gnome-system-monitor gnome-disk-utility htop
+```
+
 ### Edit rpi config
 ```shell
 sudo nano /boot/config.txt
