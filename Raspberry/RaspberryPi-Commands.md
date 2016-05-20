@@ -193,3 +193,19 @@ sudo systemctl status nfs-kernel-server
 sudo mount raspberrypi.local:/srv/nfs4 /mnt
 sudo umount /mnt
 ```
+
+### SMB Share
+
+```bash
+sudo apt-get install samba samba-common-bin
+sudo nano /etc/samba/smb.conf
+sudo smbpasswd -a pi
+```
+
+##### /etc/samba/smb.conf
+```
+[pi]
+path = /home/pi
+writeable = yes
+guest ok  = yes
+```
