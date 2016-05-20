@@ -18,7 +18,6 @@ sudo apt-get autoremove
 
 ### Change passwords
 ```shell
-sudo passwd root
 sudo passwd pi
 
 # Use a password for entering sudo
@@ -73,6 +72,9 @@ sudo nano /boot/cmdline.txt
 
 # Add:
 usbhid.mousepoll=0
+
+# One line command
+echo "usbhid.mousepoll=0" | sudo tee -a /boot/cmdline.txt
 ```
 
 ### Hardware Random Number Generator
@@ -175,7 +177,7 @@ sudo reboot
 sudo resize2fs /dev/mmcblk0p2
 ```
 
-### NFS
+### NFS (not working correct after reboot)
 ```bash
 # Server:
 sudo apt-get install nfs-common nfs-kernel-server
