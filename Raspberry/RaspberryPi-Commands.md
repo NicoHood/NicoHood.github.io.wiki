@@ -87,6 +87,9 @@ echo "usbhid.mousepoll=0" | sudo tee -a /boot/cmdline.txt
 sudo apt-get install rng-tools
 echo "bcm2708-rng" | sudo tee -a /etc/modules
 sudo reboot
+
+# Test rng (should output a lot random chars continuously)
+ </dev/random tr -dc "a-zA-Z0-9"
 ```
 
 ### Autostart
