@@ -117,6 +117,8 @@ cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq
 
 cat /sys/class/thermal/thermal_zone0/temp
 55148
+vcgencmd measure_temp
+temp=76.3'C
 ```
 
 ### Clear SD-Card under Windows
