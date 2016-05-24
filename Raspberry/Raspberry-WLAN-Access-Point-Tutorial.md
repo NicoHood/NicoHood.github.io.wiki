@@ -106,9 +106,11 @@ net.ipv6.conf.all.forwarding=1
 ```bash
 sudo apt-get install qrencode python-kivy rng-tools python-configobj
 sudo nano /usr/local/bin/wlankeygen
-sudo chmod 744 /usr/local/bin/wlankeygen
-sudo mkdir /var/guestwlan
+sudo chmod +x /usr/local/bin/wlankeygen
 sudo crontab -e
+
+mkdir -p ~/bin
+nano ~/bin/wlanqrgen
 nano /usr/local/bin/guestwlan.py
 nano /usr/local/bin/guestwlan.kv
 ```
