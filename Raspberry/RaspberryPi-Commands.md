@@ -84,15 +84,13 @@ echo "usbhid.mousepoll=0" | sudo tee -a /boot/cmdline.txt
 
 ### Hardware Random Number Generator
 ```
+# The extra kernel module is no longer required
 sudo apt-get install rng-tools
-echo "bcm2835_rng" | sudo tee -a /etc/modules
 sudo reboot
 
 # Test rng (should output a lot random chars continuously)
  </dev/random tr -dc "a-zA-Z0-9"
 ```
-
-* https://archlinuxarm.org/forum/viewtopic.php?f=64&t=10153&p=51479&hilit=bcm2708+rng#p51479
 
 ### Autostart
 ```
