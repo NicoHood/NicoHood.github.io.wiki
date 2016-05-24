@@ -111,6 +111,7 @@ sudo crontab -e
 
 mkdir -p ~/bin
 nano ~/bin/wlanqrgen
+chmod +x ~/bin/wlanqrgen
 nano /usr/local/bin/guestwlan.py
 nano /usr/local/bin/guestwlan.kv
 ```
@@ -136,9 +137,11 @@ echo "New WLAN password was generated and hostapd reloaded."
 
 #### ~/bin/wlanqrgen
 ```bash
+#!/bin/bash
+
 # Read in current setting
 # Attention! eval is dangerous if hostapd.conf file can be modified from another user!
-# This script is run as root, so one could use 'ssid="nothing" reboot'
+# If this script is run as root, one could insert 'ssid="nothing" reboot'
 eval $(grep "^ssid=" /etc/hostapd/hostapd.conf)
 eval $(grep "^ignore_broadcast_ssid=" /etc/hostapd/hostapd.conf)
 hidden="false"
