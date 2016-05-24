@@ -152,7 +152,8 @@ fi
 
 # Generate QR code picutes for Android and Windows
 qrencode -t PNG -o ~/Pictures/android.png -s 4 "WIFI:T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
-qrencode -t PNG -o~/Pictures/windows.png -s 4 "WIFI;T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
+qrencode -t PNG -o ~/Pictures/windows.png -s 4 "WIFI;T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
+qrencode -t PNG -o ~/Pictures/ios.png -s 4 "${WLANPSK}"
 
 # IOS requires a hosted webpage which I do not want to host
 # TODO generate a QR with a textfield that can be copied?
