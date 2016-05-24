@@ -142,6 +142,7 @@ echo "New WLAN password was generated and hostapd reloaded."
 # Read in current setting
 # Attention! eval is dangerous if hostapd.conf file can be modified from another user!
 # If this script is run as root, one could insert 'ssid="nothing" reboot'
+eval $(grep "^wpa_passphrase=" /etc/hostapd/hostapd.conf)
 eval $(grep "^ssid=" /etc/hostapd/hostapd.conf)
 eval $(grep "^ignore_broadcast_ssid=" /etc/hostapd/hostapd.conf)
 hidden="false"
@@ -150,15 +151,13 @@ then
     hidden="true"
 fi
 
-# Generate QR code picutes for Android and Windows
-qrencode -t PNG -o ~/Pictures/android.png -s 4 "WIFI:T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
-qrencode -t PNG -o ~/Pictures/windows.png -s 4 "WIFI;T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
-qrencode -t PNG -o ~/Pictures/ios.png -s 4 "${WLANPSK}"
+# Generate QR code pictures for Android and Windows
+qrencode -t PNG -o ~/Pictures/android.png -s 4 "WIFI:T:WPA;S:${ssid};P:${wpa_passphrase};H:${hidden};"
+qrencode -t PNG -o ~/Pictures/windows.png -s 4 "WIFI;T:WPA;S:${ssid};P:${wpa_passphrase};H:${hidden};"
 
 # IOS requires a hosted webpage which I do not want to host
-# TODO generate a QR with a textfield that can be copied?
-#sed -e "s/<string>wlanpsk/<string>${WLANPSK}/" /var/www/html/gaestewlan.mobileconfig.in > /var/www/html/${WLANPSK}.mobileconfig
-#qrencode -t PNG -o /var/guestwlan/ios.png -s 4 "http://my.example.com/${WLANPSK}.mobileconfig"
+# Use the copy to clipboard function for the password and manually connect instead.
+qrencode -t PNG -o ~/Pictures/ios.png -s 4 "${wpa_passphrase}"
 ```
 
 
