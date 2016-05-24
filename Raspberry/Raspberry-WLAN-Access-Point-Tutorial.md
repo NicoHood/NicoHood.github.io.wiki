@@ -125,6 +125,11 @@ WLANPSK=$(</dev/random tr -dc 'a-zA-Z0-9'| head -c 63 )
 sed -ie "s/wpa_passphrase=.*/wpa_passphrase=${WLANPSK}/" /etc/hostapd/hostapd.conf
 service hostapd reload
 
+echo "New WLAN password was generated and hostapd reloaded."
+```
+
+#### ~/bin/wlanqrgen
+```bash
 # Read in current setting
 # Attention! eval is dangerous if hostapd.conf file can be modified from another user!
 # This script is run as root, so one could use 'ssid="nothing" reboot'
@@ -137,10 +142,8 @@ then
 fi
 
 # Generate QR code picutes for Android and Windows
-qrencode -t PNG -o /var/guestwlan/android.png -s 4 "WIFI:T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
-qrencode -t ASCII -o /var/guestwlan/android.txt "WIFI:T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
-qrencode -t PNG -o /var/guestwlan/windows.png -s 4 "WIFI;T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
-qrencode -t ASCII -o /var/guestwlan/windows.txt "WIFI;T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
+qrencode -t PNG -o ~/Pictures/android.png -s 4 "WIFI:T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
+qrencode -t PNG -o~/Pictures/windows.png -s 4 "WIFI;T:WPA;S:${ssid};P:${WLANPSK};H:${hidden};"
 
 # IOS requires a hosted webpage which I do not want to host
 # TODO generate a QR with a textfield that can be copied?
