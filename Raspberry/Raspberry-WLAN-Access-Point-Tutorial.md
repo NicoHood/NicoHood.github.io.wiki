@@ -126,7 +126,7 @@ if [[ $EUID -ne 0 ]]; then
 fi
 
 # Generate new wlan password and safe it. Don't use special chars to make it simpler
-WLANPSK=$(</dev/random tr -dc 'a-zA-Z0-9'| head -c 63 )
+WLANPSK=$(</dev/random tr -dc '[:graph:]'| head -c 63 )
 sed -ie "s/wpa_passphrase=.*/wpa_passphrase=${WLANPSK}/" /etc/hostapd/hostapd.conf
 service hostapd reload
 
