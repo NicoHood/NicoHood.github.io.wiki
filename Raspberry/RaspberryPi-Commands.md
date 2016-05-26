@@ -29,7 +29,7 @@ pi ALL=(ALL) NOPASSWD: ALL
 
 ### Tools
 ```bash
-sudo apt-get install gnome-system-monitor gnome-disk-utility htop iceweasel
+sudo apt-get install gnome-system-monitor gnome-disk-utility htop iceweasel screen
 ```
 
 ### Edit rpi config
