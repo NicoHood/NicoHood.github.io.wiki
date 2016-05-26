@@ -134,6 +134,13 @@ clean
 aplay /usr/share/sounds/alsa/Front_Center.wav
 ```
 
+### X11 Forwarding
+```bash
+# This will open the whole xsession on tty 2 or tty8
+sudo xinit -- :1 &
+DISPLAY=:1 ssh -X pi@raspberrypi.local lxsession
+```
+
 ### Stream Music from one device to another
 Works in both directions. Don't use Multicast/RTP. No restart required.
 ```bash
