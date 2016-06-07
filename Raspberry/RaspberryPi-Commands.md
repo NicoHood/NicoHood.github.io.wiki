@@ -38,28 +38,41 @@ sudo nano /boot/config.txt
 ```
 
 ```
-# DVI Monitor Mode
-hdmi_drive=1
-disable_overscan=1
+# See /boot/overlays/README for all available options
 
-# Cinch setting
-sdtv_mode=2
-sdtv_aspect=3
-disable_overscan=0
-overscan_left=10
-overscan_right=10
-overscan_top=0
-overscan_bottom=0
-
-# xbmc gpu setting
-gpu_mem=128
-
+[pi1]
 # Overclocking Turbo
 arm_freq=1000
 core_freq=500
 sdram_freq=500
 over_voltage=6
 temp_limit=70
+
+[pi2]
+
+[pi3]
+
+[all]
+gpu_mem=128
+disable_overscan=1
+hdmi_force_hotplug=1
+disable_splash=1
+
+# Get the monitor setting via
+# tvservice -n
+# /opt/vc/bin/tvservice -n
+[EDID=ACR-M230HDL]
+# DVI Monitor Mode
+hdmi_drive=1
+
+# Cinch setting
+#sdtv_mode=2
+#sdtv_aspect=3
+#disable_overscan=0
+#overscan_left=10
+#overscan_right=10
+#overscan_top=0
+#overscan_bottom=0
 ```
 
 ### Restart HDMI
