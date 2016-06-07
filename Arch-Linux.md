@@ -36,6 +36,7 @@ sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine xfce4-whiskermenu-p
 * Add plank to `Settings->Session and Startup->Application Autostart`
 * Enable the wallpaper under `Settings->Desktop->Background`. You have to copy the file to `/usr/share/background/xfce/`.
 * Logout and uncheck `Save session for future logins`
+* Set the window button layout to the left in `Settings->Window Manager->Style` under `Button layout`.
 
 ### Yaourt
 
