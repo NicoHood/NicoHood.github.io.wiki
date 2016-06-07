@@ -40,6 +40,10 @@ sudo nano /boot/config.txt
 ```
 # See /boot/overlays/README for all available options
 
+[pi0]
+# USB OTG driver
+dtoverlay=dwc2
+
 [pi1]
 # Overclocking Turbo
 arm_freq=1000
