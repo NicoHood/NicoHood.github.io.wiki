@@ -229,3 +229,6 @@ path = /home/pi
 writeable = yes
 guest ok  = no
 ```
+
+### Links
+* [config.txt](https://www.raspberrypi.org/documentation/configuration/config-txt.md)
