@@ -16,6 +16,7 @@ sudo pacman -S kodi-rbp kodi-rbp-eventclients rng-tools
 
 ### Desktop Environment
 
+#### Packages
 To make the DE look better I installed the following packages:
 * [Xfce](http://www.xfce.org/)
 * [Arc Theme](https://github.com/horst3180/arc-theme)
@@ -24,12 +25,25 @@ To make the DE look better I installed the following packages:
 * plank
 * [glacier wallpaper](https://pixabay.com/en/glacier-mountain-snow-hillside-869593/)
 
+#### Installation
 ```bash
-sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine xfce4-whiskermenu-plugin plank
+# Install DE, Arc dependencies and other extensions
+sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine base-devel xfce4-whiskermenu-plugin plank
 
 # Arc theme and icons have to be installed from AUR or from git
+# See the official build instructions for the most up to date installation instructions.
+git clone https://github.com/horst3180/arc-theme --depth 1 && cd arc-theme
+./autogen.sh --prefix=/usr
+sudo make install
+
+cd ..
+
+git clone https://github.com/horst3180/arc-icon-theme --depth 1 && cd arc-icon-theme
+./autogen.sh --prefix=/usr
+sudo make install
 ```
 
+#### Configuration
 * Enable the theme under `Settings->Appearance->Style`, `Settings->Appearance->Icons` and `Settings->Window Manager->Style`.
 * Remove/reorder some panels and add the whiskermenu in `Settings->Panel->Items`.
 * Edit the `Action Buttons` entry in `Settings->Panel->Items`. Use `Action Buttons as `Appearance` and only check `Log Out...`
