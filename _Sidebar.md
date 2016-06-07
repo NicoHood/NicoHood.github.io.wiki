@@ -34,10 +34,10 @@
 * Linux
   * [Elementary OS](https://elementary.io/)
   * [Arch](Arch-Linux)
-  * [Raspberry](https://github.com/NicoHood/NicoHood.github.io/wiki/RaspberryPi-Commands)
-    * [USB-Gadget](https://github.com/NicoHood/NicoHood.github.io/wiki/Raspberry-Pi-USB-Gadget-Tutorial)
-    * [WLAN Access Point](https://github.com/NicoHood/NicoHood.github.io/wiki/Raspberry-WLAN-Access-Point-Tutorial)
-    * [Encrypt Root Partition](https://github.com/NicoHood/NicoHood.github.io/wiki/Raspberry-Pi-Encrypt-Root-Partition-Tutorial)
-  * [Atom](https://github.com/NicoHood/NicoHood.github.io/wiki/Atom)
+  * [Raspberry](RaspberryPi-Commands)
+    * [USB-Gadget](Raspberry-Pi-USB-Gadget-Tutorial)
+    * [WLAN Access Point](Raspberry-WLAN-Access-Point-Tutorial)
+    * [Encrypt Root Partition](Raspberry-Pi-Encrypt-Root-Partition-Tutorial)
+  * [Atom](Atom)
   * Commands
   * Links
