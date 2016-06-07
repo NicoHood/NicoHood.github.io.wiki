@@ -1,7 +1,18 @@
 ### Packages
 
 ```bash
-sudo pacman -S wget firefox chromium htop bash-completion git base-devel sudo
+# Basic tools
+sudo pacman -S wget htop bash-completion git base-devel sudo avahi nss-mdns
+
+# Applications
+sudo pacman -S firefox chromium avr-gcc avrdude qtox deja-dup
+
+# x64 only
+sudo pacman -S kodi
+
+# Raspberry only
+sudo pacman -S kodi-rbp kodi-rbp-eventclients rng-tools
+```
 
 ### Desktop Environment
 
