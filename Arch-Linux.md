@@ -45,12 +45,15 @@ sudo make install
 
 #### Configuration
 * Enable the theme under `Settings->Appearance->Style`, `Settings->Appearance->Icons` and `Settings->Window Manager->Style`.
+* Update the icon cache : `sudo gtk-update-icon-cache /usr/share/icons/Arc/`.
 * Remove/reorder some panels and add the whiskermenu in `Settings->Panel->Items`.
 * Edit the `Action Buttons` entry in `Settings->Panel->Items`. Use `Action Buttons as `Appearance` and only check `Log Out...`
 * Call `plank --preferences` to set the `Transparent` theme.
 * Add plank to `Settings->Session and Startup->Application Autostart`
 * Disable `Automatically save session on logout` in `Settings->Session and Startup->General` under `Logout Settings`. Also hit `Clear saved session` in `Settings->Session and Startup->Session`.
 * Enable the wallpaper under `Settings->Desktop->Background`. You have to copy the file to `/usr/share/background/xfce/`.
+* Disable desktop icons in `Settings->Desktop->Icons` under `Icon type` as `None`.
+* Also disable all desktop menus in `Settings->Desktop->Menus`.
 * Set the window button layout to the left in `Settings->Window Manager->Style` under `Button layout`.
 
 ### Yaourt
