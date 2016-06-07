@@ -55,6 +55,14 @@ sudo make install
 * Disable desktop icons in `Settings->Desktop->Icons` under `Icon type` as `None`.
 * Also disable all desktop menus in `Settings->Desktop->Menus`.
 * Set the window button layout to the left in `Settings->Window Manager->Style` under `Button layout`.
+* Under `Settings->Window Manager Tweaks->Compositor` uncheck `Show shadows under dock windows` to get rid of the sticky horizontal line.
+* Under `Settings->Window Manager Tweaks->Workspaces` uncheck `Use the mouse wheel on the desktop to switch workspaces`.
+* Under `Settings->Window Manager Tweaks->Accessibility` uncheck `Use mouse wheel on tile bar to roll up the window`.
+* Under `Settings->Window Manager Tweaks->Cycling` uncheck `Draw frame around selected windows while cycling` and check `Cycle through windows on all workspaces`.
+* Disable workspaces under `Settings->Workspaces`.
+* Under `Settings->File Manager->Behavior` select `Middle Click->Open folder in new tab`.
+* Under `Settings->File Manager->Side Pane` set all `Icon Size` to `Very Small`.
+* Under `Settings->Preferred Applications->Utilities->File Manager` use the `Caja File Manager` (might require manual installation).
 
 ### Yaourt
 
