@@ -47,6 +47,7 @@ sudo make install
 * Enable the theme under `Settings->Appearance->Style`, `Settings->Appearance->Icons` and `Settings->Window Manager->Style`.
 * Update the icon cache : `sudo gtk-update-icon-cache /usr/share/icons/Arc/`.
 * Remove/reorder some panels and add the whiskermenu in `Settings->Panel->Items`.
+* Configure whisker menu in `Appearance->PanelButton->Display` with `Icon and title` and `Behavior->Menu` with `Switch categories by hovering and `Position categories next to panel button`.
 * Edit the `Action Buttons` entry in `Settings->Panel->Items`. Use `Action Buttons as `Appearance` and only check `Log Out...`
 * Call `plank --preferences` to set the `Transparent` theme.
 * Add plank to `Settings->Session and Startup->Application Autostart`
