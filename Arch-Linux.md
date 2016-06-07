@@ -2,7 +2,7 @@
 
 ```bash
 # Basic tools
-sudo pacman -S wget htop bash-completion git base-devel sudo avahi nss-mdns
+sudo pacman -S wget htop bash-completion git base-devel sudo avahi nss-mdns alsa-utils
 
 # Applications
 sudo pacman -S firefox chromium avr-gcc avrdude qtox deja-dup
@@ -32,6 +32,7 @@ sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine xfce4-whiskermenu-p
 
 * Enable the theme under `Settings->Appearance->Style`, `Settings->Appearance->Icons` and `Settings->Window Manager->Style`.
 * Remove/reorder some panels and add the whiskermenu in `Settings->Panel->Items`.
+* Edit the `Action Buttons` entry in `Settings->Panel->Items`. Use `Action Buttons as `Appearance` and only check `Log Out...`
 * Call `plank --preferences` to set the `Transparent` theme.
 * Add plank to `Settings->Session and Startup->Application Autostart`
 * Enable the wallpaper under `Settings->Desktop->Background`. You have to copy the file to `/usr/share/background/xfce/`.
