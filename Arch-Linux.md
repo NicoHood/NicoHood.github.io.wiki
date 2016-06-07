@@ -22,6 +22,7 @@ To make the DE look better I installed the following packages:
 * [Arc Icon Theme](https://github.com/horst3180/arc-icon-theme)
 * [xfce4-whiskermenu-plugin](http://goodies.xfce.org/projects/panel-plugins/xfce4-whiskermenu-plugin)
 * plank
+* [glacier wallpaper](https://pixabay.com/en/glacier-mountain-snow-hillside-869593/)
 
 ```bash
 sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine xfce4-whiskermenu-plugin plank
@@ -29,7 +30,12 @@ sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine xfce4-whiskermenu-p
 # Arc theme and icons have to be installed from AUR or from git
 ```
 
-To customize those settings you need to enable the theme under `Settings->Appearance->Style`, `Settings->Appearance->Icons`, `Settings->Window Manager->Style` and remove/reorder some panels and add the whiskermenu in `Settings->Panel->Items`. Call `plank --preferences` to set the `Transparent` theme.
+* Enable the theme under `Settings->Appearance->Style`, `Settings->Appearance->Icons` and `Settings->Window Manager->Style`.
+* Remove/reorder some panels and add the whiskermenu in `Settings->Panel->Items`.
+* Call `plank --preferences` to set the `Transparent` theme.
+* Add plank to `Settings->Session and Startup->Application Autostart`
+* Enable the wallpaper under `Settings->Desktop->Background`. You have to copy the file to `/usr/share/background/xfce/`.
+* Logout and uncheck `Save session for future logins`
 
 ### Yaourt
 
