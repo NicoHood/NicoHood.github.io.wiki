@@ -13,7 +13,7 @@ sudo pacman -S wget htop bash-completion git base base-devel sudo avahi nss-mdns
 sudo pacman -S avr-gcc avrdude libusb hidapi jdk8-openjdk jre8-openjdk
 
 # Applications
-sudo pacman -S firefox chromium qtox deja-dup rhythmbox gst-libav vlc thunderbird libreoffice-fresh gnome-screenshot gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor irssi pidgin gparted
+sudo pacman -S firefox chromium qtox deja-dup rhythmbox gst-libav vlc thunderbird libreoffice-fresh gnome-screenshot gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor irssi pidgin gparted gedit
 
 # Optional
 sudo pacman -S filezilla wine keepass
