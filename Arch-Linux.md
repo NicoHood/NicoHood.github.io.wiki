@@ -22,13 +22,14 @@ To make the DE look better I installed the following packages:
 * [Arc Theme](https://github.com/horst3180/arc-theme)
 * [Arc Icon Theme](https://github.com/horst3180/arc-icon-theme)
 * [xfce4-whiskermenu-plugin](http://goodies.xfce.org/projects/panel-plugins/xfce4-whiskermenu-plugin)
-* plank
+* [plank](https://www.archlinux.org/packages/community/x86_64/plank/)
+* [elementary-icon-theme](https://www.archlinux.org/packages/community/any/elementary-icon-theme/)
 * [glacier wallpaper](https://pixabay.com/en/glacier-mountain-snow-hillside-869593/)
 
 #### Installation
 ```bash
 # Install DE, Arc dependencies and other extensions
-sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine base-devel xfce4-whiskermenu-plugin plank
+sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine base-devel xfce4-whiskermenu-plugin plank elementary-icon-theme
 
 # Arc theme and icons have to be installed from AUR or from git
 # See the official build instructions for the most up to date installation instructions.
@@ -39,6 +40,10 @@ sudo make install
 cd ..
 
 git clone https://github.com/horst3180/arc-icon-theme --depth 1 && cd arc-icon-theme
+
+# Before you compile add elementary as fallback icon theme.
+sed -ie "s/Inherits=.*/Inherits=elementary,Adwaita,gnome,hicolor/" Arc/index.theme
+
 ./autogen.sh --prefix=/usr
 sudo make install
 ```
