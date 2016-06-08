@@ -7,7 +7,7 @@ TODO for live cd. Raspi has pretty straight forward instructions.
 
 ```bash
 # Basic tools
-sudo pacman -S wget htop bash-completion git base-devel sudo avahi nss-mdns alsa-utils gnome-keyring
+sudo pacman -S wget htop bash-completion git base base-devel sudo avahi nss-mdns alsa-utils gnome-keyring
 
 # Development
 sudo pacman -S avr-gcc avrdude libusb hidapi jdk8-openjdk jre8-openjdk
@@ -67,7 +67,10 @@ To make the DE look better I installed the following packages:
 #### Installation
 ```bash
 # Install DE, Arc dependencies and other extensions
-sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine base-devel xfce4-whiskermenu-plugin plank elementary-icon-theme network-manager-applet networkmanager xfce4-notifyd nm-connection-editor
+sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine base-devel xfce4-whiskermenu-plugin plank elementary-icon-theme
+
+# Install other DE related tools
+sudo pacman -S network-manager-applet networkmanager xfce4-notifyd nm-connection-editor file-roller thunar-archive-plugin
 
 # Arc theme and icons have to be installed from AUR or from git
 # See the official build instructions for the most up to date installation instructions.
