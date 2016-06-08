@@ -5,7 +5,7 @@
 sudo pacman -S wget htop bash-completion git base-devel sudo avahi nss-mdns alsa-utils gnome-keyring
 
 # Applications
-sudo pacman -S firefox chromium avr-gcc avrdude qtox deja-dup rhythmbox vlc thunderbird libreoffice-fresh 
+sudo pacman -S firefox chromium avr-gcc avrdude qtox deja-dup rhythmbox vlc thunderbird libreoffice-fresh gnome-screenshot
 
 # x64 only
 sudo pacman -S kodi
