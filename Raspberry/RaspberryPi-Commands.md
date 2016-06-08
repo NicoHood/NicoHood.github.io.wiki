@@ -55,14 +55,15 @@ temp_limit=70
 [pi2]
 
 [pi3]
+# TODO check performance and gpu_mem setting
+framebuffer_depth=32
+framebuffer_ignore_alpha=1
 
 [all]
 gpu_mem=128
 disable_overscan=1
 hdmi_force_hotplug=1
 disable_splash=1
-framebuffer_depth=32
-framebuffer_ignore_alpha=1
 
 # Get the monitor setting via
 # tvservice -n
