@@ -26,6 +26,8 @@ Not available as official package:
 * https://github.com/atom/atom
 * https://github.com/arduino/Arduino
 * https://github.com/hyperion-project/hyperion
+* https://github.com/HandBrake
+* https://github.com/dolphin-emu
 
 ### Configuration
 
