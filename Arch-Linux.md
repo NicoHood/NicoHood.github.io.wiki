@@ -2,7 +2,7 @@
 
 ```bash
 # Basic tools
-sudo pacman -S wget htop bash-completion git base-devel sudo avahi nss-mdns alsa-utils
+sudo pacman -S wget htop bash-completion git base-devel sudo avahi nss-mdns alsa-utils gnome-keyring
 
 # Applications
 sudo pacman -S firefox chromium avr-gcc avrdude qtox deja-dup rhythmbox vlc thunderbird libreoffice-fresh 
@@ -12,6 +12,15 @@ sudo pacman -S kodi
 
 # Raspberry only
 sudo pacman -S kodi-rbp kodi-rbp-eventclients rng-tools
+```
+
+### Configuration
+
+```
+# Use network manager
+sudo systemctl start NetworkManager
+sudo systemctl enable NetworkManager
+
 ```
 
 ### Desktop Environment
@@ -29,7 +38,7 @@ To make the DE look better I installed the following packages:
 #### Installation
 ```bash
 # Install DE, Arc dependencies and other extensions
-sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine base-devel xfce4-whiskermenu-plugin plank elementary-icon-theme
+sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine base-devel xfce4-whiskermenu-plugin plank elementary-icon-theme network-manager-applet networkmanager xfce4-notifyd
 
 # Arc theme and icons have to be installed from AUR or from git
 # See the official build instructions for the most up to date installation instructions.
