@@ -22,6 +22,11 @@ sudo pacman -S kodi
 sudo pacman -S kodi-rbp kodi-rbp-eventclients rng-tools
 ```
 
+Not available as official package:
+* https://github.com/atom/atom
+* https://github.com/arduino/Arduino
+* https://github.com/hyperion-project/hyperion
+
 ### Configuration
 
 ```
