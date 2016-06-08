@@ -13,7 +13,7 @@ sudo pacman -S wget htop bash-completion git base-devel sudo avahi nss-mdns alsa
 sudo pacman -S avrdude qtox
 
 # Applications
-sudo pacman -S firefox chromium avr-gcc deja-dup rhythmbox vlc thunderbird libreoffice-fresh gnome-screenshot gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor
+sudo pacman -S firefox chromium avr-gcc deja-dup rhythmbox vlc thunderbird libreoffice-fresh gnome-screenshot gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor irssi pidgin
 
 # x64 only
 sudo pacman -S kodi
