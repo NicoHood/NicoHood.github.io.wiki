@@ -13,10 +13,10 @@ sudo pacman -S wget htop bash-completion git base base-devel sudo avahi nss-mdns
 sudo pacman -S avr-gcc avrdude libusb hidapi jdk8-openjdk jre8-openjdk
 
 # Applications
-sudo pacman -S firefox chromium qtox deja-dup rhythmbox gst-libav vlc thunderbird libreoffice-fresh gnome-screenshot gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor irssi pidgin gparted gedit
+sudo pacman -S firefox chromium qtox deja-dup rhythmbox gst-libav vlc thunderbird libreoffice-fresh gnome-screenshot gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor irssi pidgin gparted gedit meld
 
 # Optional
-sudo pacman -S filezilla wine keepass
+sudo pacman -S filezilla wine keepass bless puddletag
 
 # Pentration testing
 sudo pacman -S ettercap-gtk ettercap wireshark-gtk aircrack-ng reaver
@@ -28,7 +28,7 @@ sudo pacman -S kodi virtualbox virtualbox-host-modules-arch
 sudo pacman -S kodi-rbp kodi-rbp-eventclients rng-tools wiringpi
 
 # TODO
-alsa tools pavucontrol ssh cryptsetup etc
+alsa tools pavucontrol ssh cryptsetup uget notes/todo vnc etc
 ```
 
 Not available as official package:
