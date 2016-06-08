@@ -28,7 +28,7 @@ sudo pacman -S kodi virtualbox virtualbox-host-modules-arch
 sudo pacman -S kodi-rbp kodi-rbp-eventclients rng-tools wiringpi
 
 # TODO
-alsa tools pavucontrol ssh etc
+alsa tools pavucontrol ssh cryptsetup etc
 ```
 
 Not available as official package:
