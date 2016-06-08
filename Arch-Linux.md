@@ -80,15 +80,13 @@ I really like ElementaryOs. Some of the main programs are available for arch whi
 pacman -Ss pantheon
 ```
 
+The terminal gives me some errors currently, [here](https://bugs.launchpad.net/pantheon-terminal/+bug/1359962) is a workaround.
+
 ##### Libre Office
 Libre Office currently has [bad gtk3 support](https://github.com/horst3180/arc-theme/issues/569#issuecomment-224636298). To use `Arc-Darker` properly with libre office use this command to fix it:
 ```bash
 sudo sed -i '/export SAL_USE_VCLPLUGIN=gtk/s/^#//g' /etc/profile.d/libreoffice-fresh.sh
 ```
-
-The terminal gives me some errors currently, I have to look into this.
-
-https://bugs.launchpad.net/pantheon-terminal/+bug/1359962
 
 ### Yaourt
 
