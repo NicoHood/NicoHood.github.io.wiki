@@ -61,6 +61,8 @@ gpu_mem=128
 disable_overscan=1
 hdmi_force_hotplug=1
 disable_splash=1
+framebuffer_depth=32
+framebuffer_ignore_alpha=1
 
 # Get the monitor setting via
 # tvservice -n
