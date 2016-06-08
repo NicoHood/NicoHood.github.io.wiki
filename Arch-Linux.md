@@ -1,11 +1,16 @@
+This page describes my notes when using arch linux. Those settings even work with the Raspberry Pi 3. You can get a very fancy and even fast GUI for it too. But also for x64 PCs those settings give a very nice setup. **I am still an arch beginner. Consider this as my personal notes/settings which might not be useful for you.**
+
 ### Packages
 
 ```bash
 # Basic tools
 sudo pacman -S wget htop bash-completion git base-devel sudo avahi nss-mdns alsa-utils gnome-keyring
 
+# Development
+sudo pacman -S avrdude qtox
+
 # Applications
-sudo pacman -S firefox chromium avr-gcc avrdude qtox deja-dup rhythmbox vlc thunderbird libreoffice-fresh gnome-screenshot
+sudo pacman -S firefox chromium avr-gcc deja-dup rhythmbox vlc thunderbird libreoffice-fresh gnome-screenshot gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor
 
 # x64 only
 sudo pacman -S kodi
@@ -20,8 +25,10 @@ sudo pacman -S kodi-rbp kodi-rbp-eventclients rng-tools
 # Use network manager
 sudo systemctl start NetworkManager
 sudo systemctl enable NetworkManager
-
 ```
+
+### Display Manager
+TODO xserver, lightdm/gdm
 
 ### Desktop Environment
 
