@@ -73,6 +73,8 @@ pacman -Ss pantheon
 
 The terminal gives me some errors currently, I have to look into this.
 
+https://bugs.launchpad.net/pantheon-terminal/+bug/1359962
+
 ### Yaourt
 
 ```bash
