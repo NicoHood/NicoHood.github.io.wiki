@@ -69,6 +69,7 @@ sudo make install
 * Under `Settings->File Manager->Behavior` select `Middle Click->Open folder in new tab`.
 * Under `Settings->File Manager->Side Pane` set all `Icon Size` to `Very Small`.
 * Under `Settings->Preferred Applications->Utilities->File Manager` use the `Caja File Manager` (might require manual installation).
+* Open a Terminal and go to `Edit->Preferences->Appearance->Font` and select `Monospace 11`. Also set the `Background` to `Transparent background` with `Transparency 0.75`.
 
 #### Optional programs
 I really like ElementaryOs. Some of the main programs are available for arch which can be searched like this:
