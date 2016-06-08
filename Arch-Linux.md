@@ -1,4 +1,4 @@
-This page describes my notes when using arch linux. Those settings even work with the Raspberry Pi 3. You can get a very fancy and even fast GUI for it too. But also for x64 PCs those settings give a very nice setup. **I am still an arch beginner. Consider this as my personal notes/settings which might not be useful for you.**
+This page describes my notes when using arch linux. Those settings even work with the Raspberry Pi 3. You can get a very fancy and even fast GUI for it too. But also for x64 PCs those settings give a very nice setup. **I am still an arch beginner. Consider this as my personal notes/settings/summary which might not be useful for you.** Most information can be found in the Arch wiki.
 
 ### Arch Installation
 TODO for live cd. Raspi has pretty straight forward instructions.
