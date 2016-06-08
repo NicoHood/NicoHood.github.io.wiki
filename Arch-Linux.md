@@ -73,6 +73,9 @@ sudo make install
 
 #### Optional Settings
 
+##### Caja
+Caja can also be used a file manager. Thunder manages the icon different, so in plank the "ugly" default icon is displayed instead of the file manager icon of the theme.
+
 ##### Pantheon
 
 I really like ElementaryOs. Some of the main programs are available for arch which can be searched like this:
@@ -81,6 +84,8 @@ pacman -Ss pantheon
 ```
 
 The terminal gives me some errors currently, [here](https://bugs.launchpad.net/pantheon-terminal/+bug/1359962) is a workaround.
+
+The file manager uses a single click by default and therefor needs also some customization.
 
 ##### Libre Office
 Libre Office currently has [bad gtk3 support](https://github.com/horst3180/arc-theme/issues/569#issuecomment-224636298). To use `Arc-Darker` properly with libre office use this command to fix it:
