@@ -10,16 +10,25 @@ TODO for live cd. Raspi has pretty straight forward instructions.
 sudo pacman -S wget htop bash-completion git base-devel sudo avahi nss-mdns alsa-utils gnome-keyring
 
 # Development
-sudo pacman -S avrdude qtox
+sudo pacman -S avr-gcc avrdude libusb hidapi
 
 # Applications
-sudo pacman -S firefox chromium avr-gcc deja-dup rhythmbox vlc thunderbird libreoffice-fresh gnome-screenshot gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor irssi pidgin
+sudo pacman -S firefox chromium qtox deja-dup rhythmbox vlc thunderbird libreoffice-fresh gnome-screenshot gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor irssi pidgin gparted
+
+# Optional
+sudo pacman -S filezilla wine keepass
+
+# Pentration testing
+sudo pacman -S ettercap-gtk ettercap wireshark-gtk aircrack-ng reaver
 
 # x64 only
 sudo pacman -S kodi
 
 # Raspberry only
-sudo pacman -S kodi-rbp kodi-rbp-eventclients rng-tools
+sudo pacman -S kodi-rbp kodi-rbp-eventclients rng-tools wiringpi
+
+# TODO
+alsa tools pavucontrol etc
 ```
 
 Not available as official package:
@@ -28,6 +37,9 @@ Not available as official package:
 * https://github.com/hyperion-project/hyperion
 * https://github.com/HandBrake
 * https://github.com/dolphin-emu
+* http://fritzing.org/download/
+* https://www.saleae.com/downloads
+* http://www.cadsoftusa.com/download-eagle/
 
 ### Configuration
 
