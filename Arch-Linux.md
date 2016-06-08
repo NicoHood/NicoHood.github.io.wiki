@@ -7,7 +7,7 @@ TODO for live cd. Raspi has pretty straight forward instructions.
 
 ```bash
 # Basic tools
-sudo pacman -S wget htop bash-completion git base base-devel sudo avahi nss-mdns alsa-utils gnome-keyring
+sudo pacman -S wget htop bash-completion git base base-devel sudo avahi nss-mdns alsa-utils gnome-keyring nmap
 
 # Development
 sudo pacman -S avr-gcc avrdude libusb hidapi jdk8-openjdk jre8-openjdk
@@ -22,13 +22,13 @@ sudo pacman -S filezilla wine keepass bless puddletag
 sudo pacman -S ettercap-gtk ettercap wireshark-gtk aircrack-ng reaver
 
 # x64 only
-sudo pacman -S kodi virtualbox virtualbox-host-modules-arch
+sudo pacman -S kodi virtualbox virtualbox-guest-dkms linux-headers linux-lts-headers
 
 # Raspberry only
 sudo pacman -S kodi-rbp kodi-rbp-eventclients rng-tools wiringpi
 
 # TODO
-alsa tools pavucontrol ssh cryptsetup uget notes/todo vnc etc
+alsa tools pavucontrol ssh cryptsetup uget notes/todo vnc brasero/xfburn etc
 ```
 
 Not available as official package:
