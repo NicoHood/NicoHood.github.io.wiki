@@ -38,7 +38,7 @@ To make the DE look better I installed the following packages:
 #### Installation
 ```bash
 # Install DE, Arc dependencies and other extensions
-sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine base-devel xfce4-whiskermenu-plugin plank elementary-icon-theme network-manager-applet networkmanager xfce4-notifyd
+sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine base-devel xfce4-whiskermenu-plugin plank elementary-icon-theme network-manager-applet networkmanager xfce4-notifyd nm-connection-editor
 
 # Arc theme and icons have to be installed from AUR or from git
 # See the official build instructions for the most up to date installation instructions.
