@@ -65,6 +65,14 @@ sudo make install
 * Under `Settings->File Manager->Side Pane` set all `Icon Size` to `Very Small`.
 * Under `Settings->Preferred Applications->Utilities->File Manager` use the `Caja File Manager` (might require manual installation).
 
+#### Optional programs
+I really like ElementaryOs. Some of the main programs are available for arch which can be searched like this:
+```bash
+pacman -Ss pantheon
+```
+
+The terminal gives me some errors currently, I have to look into this.
+
 ### Yaourt
 
 ```bash
