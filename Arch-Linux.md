@@ -100,7 +100,9 @@ sudo make install
 * Edit the `Action Buttons` entry in `Settings->Panel->Items`. Use `Action Buttons as `Appearance` and only check `Log Out...`
 * Add `Keyboard Layouts` in `Settings->Panel->Items` and set it to `text`, `small`, `globally`.
 * Add `Power Manager Plugin` in `Settings->Panel->Items`.
-* Add `CPU Graph` in `Settings->Panel->Items` and pick the color of the task bar (`#2B2E37`) as `Background` and another color you like as `Color ` (I use the red color of the window closing button `#CC575D`). In `Advanced` set `Width` to `64`, `Associated command` to `gnome-system-monitor` and only check the `show border` and `Use startup notification` box.
+* Add `CPU Graph` in `Settings->Panel->Items` and pick the color of the task bar (`#2B2E37`) as `Background` and another color you like as `Color ` (I use the red color of the window closing button `#CC575D`). In `Advanced` set `Width` to `64`, `Associated command` to `gnome-system-monitor` and only check the `show border` box.
+* Go to `Settings->Keyboard->Application Shortcuts` and add a new shortcut for `xfce4-screenshooter --fullscreen` for the `Print` key.
+* Go to `Settings->Keyboard->Application Shortcuts` and add a new shortcut for `xfce4-popup-whiskermenu` for the `Super/Windows` key and remove the `Alt+F1`, `Alt+F2` and `Alt+F3` shortcuts.
 * Call `plank --preferences` to set the `Transparent` theme.
 * Add plank to `Settings->Session and Startup->Application Autostart`
 * Disable `Automatically save session on logout` in `Settings->Session and Startup->General` under `Logout Settings`. Also hit `Clear saved session` in `Settings->Session and Startup->Session`.
