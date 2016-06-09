@@ -70,10 +70,10 @@ To make the DE look better I installed the following packages:
 sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine base-devel xfce4-whiskermenu-plugin plank elementary-icon-theme
 
 # Install other DE related tools
-sudo pacman -S network-manager-applet networkmanager xfce4-notifyd nm-connection-editor file-roller thunar-archive-plugin xfce4-xkb-plugin xfce4-cpugraph-plugin
+sudo pacman -S network-manager-applet networkmanager xfce4-notifyd nm-connection-editor file-roller thunar-archive-plugin xfce4-xkb-plugin xfce4-cpugraph-plugin xfce4-screenshooter
 
 # Optional DE tools
-sudo pacman -S alacarte xfce4-screenshooter xfce4-cpufreq-plugin
+sudo pacman -S alacarte xfce4-cpufreq-plugin
 
 # Arc theme and icons have to be installed from AUR or from git
 # See the official build instructions for the most up to date installation instructions.
@@ -99,7 +99,8 @@ sudo make install
 * Configure whisker menu in `Appearance->PanelButton->Display` with `Icon and title` and `Behavior->Menu` with `Switch categories by hovering and `Position categories next to panel button`.
 * Edit the `Action Buttons` entry in `Settings->Panel->Items`. Use `Action Buttons as `Appearance` and only check `Log Out...`
 * Add `Keyboard Layouts` in `Settings->Panel->Items` and set it to `text`, `small`, `globally`.
-* Add `CPU Graph` in `Settings->Panel->Items` and pick the color of the task bar as `Background` and another color you like as `Color ` (I use the red color of the window closing button). In `Advanced` set `Width` to `64`, `Associated command` to `gnome-system-monitor` and only check the `show border` and `Use startup notification` box.
+* Add `Power Manager Plugin` in `Settings->Panel->Items`.
+* Add `CPU Graph` in `Settings->Panel->Items` and pick the color of the task bar (`#2B2E37`) as `Background` and another color you like as `Color ` (I use the red color of the window closing button `#CC575D`). In `Advanced` set `Width` to `64`, `Associated command` to `gnome-system-monitor` and only check the `show border` and `Use startup notification` box.
 * Call `plank --preferences` to set the `Transparent` theme.
 * Add plank to `Settings->Session and Startup->Application Autostart`
 * Disable `Automatically save session on logout` in `Settings->Session and Startup->General` under `Logout Settings`. Also hit `Clear saved session` in `Settings->Session and Startup->Session`.
@@ -120,7 +121,7 @@ sudo make install
 #### Optional Settings
 
 ##### Caja
-Caja can also be used a file manager. Thunder manages the icon different, so in plank the "ugly" default icon is displayed instead of the file manager icon of the theme.
+Caja can also be used a file manager. Thunar manages the icon different, so in plank the "ugly" default icon is displayed instead of the file manager icon of the theme. However thunar has some advantages of look and plugin integrations of xfce.
 
 ##### Pantheon
 
