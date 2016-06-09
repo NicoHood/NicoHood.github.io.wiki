@@ -55,15 +55,21 @@ temp_limit=70
 [pi2]
 
 [pi3]
-# TODO check performance and gpu_mem setting
-framebuffer_depth=32
-framebuffer_ignore_alpha=1
 
 [all]
-gpu_mem=128
+# General display setting
 disable_overscan=1
 hdmi_force_hotplug=1
 disable_splash=1
+
+# A higher color depth only increases the gpu mem by 4mb, also for kodi
+# But the desktop backgrounds and web pages will look way better
+# sudo /opt/vc/bin/vcdbg reloc
+framebuffer_depth=32
+framebuffer_ignore_alpha=1
+
+# Allocate more gpu mem for kodi
+gpu_mem=128
 
 # Get the monitor setting via
 # tvservice -n
