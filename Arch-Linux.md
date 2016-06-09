@@ -10,7 +10,7 @@ TODO for live cd. Raspi has pretty straight forward instructions.
 sudo pacman -S wget htop bash-completion git base base-devel sudo avahi nss-mdns alsa-utils gnome-keyring nmap
 
 # Development
-sudo pacman -S avr-gcc avrdude libusb hidapi jdk8-openjdk jre8-openjdk
+sudo pacman -S avr-gcc avrdude libusb hidapi jdk8-openjdk jre8-openjdk xxd
 
 # Applications
 sudo pacman -S firefox chromium qtox deja-dup rhythmbox gst-libav vlc thunderbird libreoffice-fresh gnome-screenshot gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor irssi pidgin gparted gedit meld
