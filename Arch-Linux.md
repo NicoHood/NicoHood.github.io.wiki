@@ -13,7 +13,7 @@ sudo pacman -S wget htop bash-completion git base base-devel sudo avahi nss-mdns
 sudo pacman -S avr-gcc avrdude libusb hidapi jdk8-openjdk jre8-openjdk vim
 
 # Applications
-sudo pacman -S firefox chromium qtox deja-dup rhythmbox gst-libav vlc thunderbird libreoffice-fresh gnome-screenshot gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor irssi pidgin gparted gedit meld
+sudo pacman -S firefox chromium qtox deja-dup rhythmbox gst-libav vlc thunderbird libreoffice-fresh gnome-disk-utility evince gnome-calculator pinta gpicview gnome-system-monitor irssi pidgin gparted gedit meld
 
 # Optional
 sudo pacman -S filezilla wine keepass bless puddletag
@@ -70,7 +70,10 @@ To make the DE look better I installed the following packages:
 sudo pacman -S xfce gnome-themes-standard gtk-engine-murrine base-devel xfce4-whiskermenu-plugin plank elementary-icon-theme
 
 # Install other DE related tools
-sudo pacman -S network-manager-applet networkmanager xfce4-notifyd nm-connection-editor file-roller thunar-archive-plugin
+sudo pacman -S network-manager-applet networkmanager xfce4-notifyd nm-connection-editor file-roller thunar-archive-plugin xfce4-xkb-plugin
+
+# Optional DE tools
+sudo pacman -S alacarte xfce4-screenshooter
 
 # Arc theme and icons have to be installed from AUR or from git
 # See the official build instructions for the most up to date installation instructions.
@@ -95,6 +98,7 @@ sudo make install
 * Remove/reorder some panels and add the whiskermenu in `Settings->Panel->Items`.
 * Configure whisker menu in `Appearance->PanelButton->Display` with `Icon and title` and `Behavior->Menu` with `Switch categories by hovering and `Position categories next to panel button`.
 * Edit the `Action Buttons` entry in `Settings->Panel->Items`. Use `Action Buttons as `Appearance` and only check `Log Out...`
+* Add `Keyboard Layouts` in `Settings->Panel->Items` and set i to `text`, `small`, `globally`.
 * Call `plank --preferences` to set the `Transparent` theme.
 * Add plank to `Settings->Session and Startup->Application Autostart`
 * Disable `Automatically save session on logout` in `Settings->Session and Startup->General` under `Logout Settings`. Also hit `Clear saved session` in `Settings->Session and Startup->Session`.
