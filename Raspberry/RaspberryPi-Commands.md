@@ -71,6 +71,9 @@ framebuffer_ignore_alpha=1
 # Allocate more gpu mem for kodi
 gpu_mem=128
 
+# Load audio
+dtparam=audio=on
+
 # Get the monitor setting via
 # tvservice -n
 # /opt/vc/bin/tvservice -n
@@ -86,6 +89,9 @@ hdmi_drive=1
 #overscan_right=10
 #overscan_top=0
 #overscan_bottom=0
+
+[EDID=SAM-SAMSUNG]
+hdmi_drive=2
 ```
 
 ### Restart HDMI
