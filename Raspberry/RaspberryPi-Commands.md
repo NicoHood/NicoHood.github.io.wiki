@@ -178,6 +178,7 @@ Works in both directions. Don't use Multicast/RTP. No restart required.
 ```bash
 # Both
 sudo apt-get install pavucontrol paprefs pulseaudio
+sudo pacman -S pavucontrol paprefs pulseaudio pulseaudio-zeroconf pulseaudio-jack # TODO not sure if jack is really required
 # Remove the volume panel of the lxde desktop as it will make the pulseaudio daemon not work.
 
 # Receiver
