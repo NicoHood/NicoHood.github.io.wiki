@@ -42,7 +42,7 @@ sudo nano /boot/config.txt
 
 [pi0]
 # USB OTG driver
-dtoverlay=dwc2
+#dtoverlay=dwc2
 
 [pi1]
 # Overclocking Turbo
