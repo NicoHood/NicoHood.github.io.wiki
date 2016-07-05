@@ -101,3 +101,5 @@ sudo apt-get install gnome-keyring
 * https://www.raspberrypi.org/forums/viewtopic.php?f=29&t=102103
 * https://www.raspberrypi.org/forums/viewtopic.php?f=66&t=130268
 * http://paxswill.com/blog/2013/11/04/encrypted-raspberry-pi/
+* https://gist.github.com/pezz/5310082
+* https://github.com/raspberrypi/firmware/issues/608
