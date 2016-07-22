@@ -164,6 +164,7 @@ clean
 ### Play Audio test file
 ```bash
 aplay /usr/share/sounds/alsa/Front_Center.wav
+aplay /usr/share/sounds/alsa/Front_Center.wav -D sysdefault:CARD=1
 ```
 
 ### X11 Forwarding
