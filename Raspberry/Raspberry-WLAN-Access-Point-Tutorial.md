@@ -115,7 +115,7 @@ chmod +x ~/bin/wlanqrgen
 ```
 
 
-#### /usr/local/sbin/wlankeygen
+#### /usr/local/bin/wlankeygen
 ```bash
 #!/bin/bash
 
