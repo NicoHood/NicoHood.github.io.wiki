@@ -6,6 +6,8 @@ it still runs on slower PC, such as the Raspberry Pi. Those settings are the one
 I prefer and use over the time. You can always use something different.
 Be careful when you use commands that require root privilegs.
 
+[![xfce](pictures/Xfce4.png)](pictures/Xfce4.png)
+
 ### Software
 I've mainly used the following packages for my modifications:
 * [Xfce](http://www.xfce.org/)
