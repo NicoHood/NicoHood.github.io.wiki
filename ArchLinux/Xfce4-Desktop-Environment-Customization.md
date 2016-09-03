@@ -1,0 +1,317 @@
+# Xfce4 Desktop Environment Customization
+
+## Overview
+This guide shows how you can customize your Xfce setup to look super fancy while
+it still runs on slower PC, such as the Raspberry Pi. Those settings are the one
+I prefer and use over the time. You can always use something different.
+Be careful when you use commands that require root privilegs.
+
+### Software
+I've mainly used the following packages for my modifications:
+* [Xfce](http://www.xfce.org/)
+* [Arc Theme](https://github.com/horst3180/arc-theme)
+* [Arc Icon Theme](https://github.com/horst3180/arc-icon-theme)
+* [xfce4-whiskermenu-plugin](http://goodies.xfce.org/projects/panel-plugins/xfce4-whiskermenu-plugin)
+* [plank](https://www.archlinux.org/packages/community/x86_64/plank/)
+* [compton](http://duncanlock.net/blog/2013/06/07/how-to-switch-to-compton-for-beautiful-tear-free-compositing-in-xfce/)
+* [elementary-icon-theme](https://www.archlinux.org/packages/community/any/elementary-icon-theme/)
+* [lightdm](https://wiki.archlinux.org/index.php/LightDM)
+* [lightm-locker](https://www.archlinux.org/packages/community/x86_64/light-locker/)
+* [glacier wallpaper](https://pixabay.com/en/glacier-mountain-snow-hillside-869593/)
+
+### Packages
+
+#### Official
+The software from the official sources mainly contains packages from xfce4,
+xfce4-goodies, optional dependencies and the other required software listed
+above. Not all packages of the xfce4 groups were used here.
+
+```bash
+# X-Org
+# Also install special acceleration drivers for your graphics card:
+# https://wiki.archlinux.org/index.php/xorg
+ # TODO xf86-video?
+PKG_DESKTOP+="xorg-server mesa xf86-video"
+
+# Lightdm
+PKG_DESKTOP+="lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings "
+PKG_DESKTOP+="accountsservice light-locker "
+
+# Xfce4
+PKG_DESKTOP+="exo garcon gtk-xfce-engine xfce4-panel "
+PKG_DESKTOP+="xfce4-power-manager xfce4-session xfce4-settings xfconf xfdesktop "
+PKG_DESKTOP+="xfwm4 xfce4-terminal compton "
+
+# File manager
+PKG_DESKTOP+="thunar thunar-volman thunar-archive-plugin thunar-media-tags-plugin "
+PKG_DESKTOP+="catfish mlocate gvfs udisks udisks2 file-roller "
+PKG_DESKTOP+="tumbler ffmpegthumbnailer freetype2 libgsf libopenraw poppler-glib "
+
+# Sound
+PKG_DESKTOP+="xfce4-mixer gstreamer0.10-good-plugins pulseaudio paprefs "
+PKG_DESKTOP+="pavucontrol alsa-utils "
+
+# (Fallback) Themes
+PKG_DESKTOP+="gnome-themes-standard gtk-engine-murrine elementary-icon-theme numix-themes "
+
+# Network
+PKG_DESKTOP+="networkmanager network-manager-applet dnsmasq "
+
+# Plank dock
+PKG_DESKTOP+="plank "
+
+# Whiskermenu
+PKG_DESKTOP+="xfce4-whiskermenu-plugin alacarte "
+
+# Xfce4 panel plugins
+PKG_DESKTOP+="nm-connection-editor xfce4-xkb-plugin xfce4-cpugraph-plugin "
+PKG_DESKTOP+="xfce4-cpugraph-plugin xfce4-genmon-plugin xfce4-sensors-plugin "
+
+# Install other DE related tools/plugins (also see xfce4-goodies)
+PKG_DESKTOP+="dconf-editor xdg-user-dirs xfce4-notifyd "
+
+# Install the listed software
+sudo pacman -S --needed ${PKG_DESKTOP}
+```
+
+#### AUR
+* [Arc Gtk Theme](https://aur.archlinux.org/packages/gtk-theme-arc/)
+* [Arc Icon Theme](https://aur.archlinux.org/packages/arc-icon-theme/)
+
+### Configuration
+Not all options can be set via command line or GUI. Sometimes you have to mix.
+On a clean install some commands might fail because no config file exists yet.
+Thanks why I've mainly focused on setting the settings via GUI only.
+The commands are just optional for legacy purposes, not all will work.
+
+You might need to restart the session or PC that the changes take affect.
+
+#### Lightdm
+```bash
+# Try DE first to see if it works
+sudo systemctl start lightdm.service
+
+# Enable DE if it works and you want to start it at boot
+sudo systemctl enable lightdm.service
+```
+
+#### Panel
+* Use the default panel layout when starting xfce for the first time
+* Go to `Settings->Panel`
+* Delete the bottom panel
+* Select the top panel
+* Select position `auto`
+* Unlock the panel, move it to the desired monitor and lock again
+
+##### Whiskermenu
+* Go to `Settings->Panel->Items`
+* Add `whiskermenu` and remove the normal ` Application menu`
+* Configure whisker menu
+* Set `Appearance->PanelButton->Display` to `Icon and title`
+* Set `Behavior->Menu` with `Switch categories by hovering` and `Position categories next to panel button`
+* Set `Commands->Lock Screen` to `light-locker-command -l`
+* Set `Commands->Switch Users` to `dm-tool switch-to-greeter`
+* Set `Commands->Edit Applications` to `alacarte`
+* Disable `Commands->Edit Profile`
+
+##### Panel Plugins
+* Edit the `Action Buttons` entry in `Settings->Panel->Items`.
+* Set `Appearance` to `Action Buttons` and only check `Log Out...`
+
+* Add `Keyboard Layouts` in `Settings->Panel->Items` and set it to `text`, `small`, `globally`.
+
+* Add `Power Manager Plugin` in `Settings->Panel->Items`.
+
+* Add `CPU Graph` in `Settings->Panel->Items`
+* Pick the color of the task bar (`#2B2E37`) as `Background`
+* Pick the close button color (`#CC575D`) as `Color `
+* In `Advanced` set `Width` to `64`
+* Set `Associated command` to `gnome-system-monitor`
+* Only check the `show border` box and uncheck all other options.
+
+* Add `Notes`
+* Set `Tabs position` to `Top`
+* Set `Background` to `GTK+`
+* Set `Font` to `Monospace 10`
+
+#### Wallpaper
+* [Download the wallpaper](https://pixabay.com/en/glacier-mountain-snow-hillside-869593/)
+* Move the wallpaper to `/usr/share/backgrounds/xfce/`
+* Go to `Settings->Desktop`
+* Go to `Background`
+* Enable the wallpaper for every display
+* Go to `Icons`
+* Set `Icon type` as `None`
+* Also disable all desktop menus in `Settings->Desktop->Menus`
+
+```bash
+sudo cp glacier.jpg /usr/share/backgrounds/xfce/glacier.jpg
+xfconf-query -c xfce4-desktop -p /desktop-icons/style -s 0
+xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image -s "/usr/share/backgrounds/xfce/glacier.jpg"
+```
+
+#### Theme
+Install the Arc gtk and icon theme. Arc theme and icons have to be installed
+from AUR or from git. See the official build instructions for the most up to
+date installation instructions. You can use `elementary` as icon theme fallback.
+
+* Go to `Settings->Appearance`
+* Go to `Style`
+* Enable the theme (Arc-Darker)
+* Go to `Settings->Window Manager`
+* Go to `Style`
+* Enable the theme (Arc-Darker)
+* Go to `Settings->Appearance`
+* Go to `Icons`
+* Enable the theme (Arc)
+* Go to `Settings->LightDM GTK+ Greeter settings`
+* Select `Arc-Dark` as `Theme`
+* Select the `glacier.jpg` as `Image`
+* Go to `Settings->Mouse and Touchpad`
+* Go to `Theme`
+* Select `elementary` as cursor
+* [Set a user avatar](https://wiki.archlinux.org/index.php/LightDM#Changing_your_avatar)
+
+```bash
+xfconf-query -c xfwm4 -p /general/theme -s "Arc-Darker"
+xfconf-query -c xsettings -p /Net/ThemeName -s "Arc-Darker"
+xfconf-query -c xsettings -p /Net/IconThemeName -s "Arc"
+sudo nano /etc/lightdm/lightdm-gtk-greeter.conf
+```
+
+#### Plank
+* Install `plank`
+* Call `plank --preferences` to set the `Transparent` theme
+* Go to `Settings->Session and Startup`
+* Go to `Application Autostart`
+* Add and entry `Plank` with the command `plank`
+* Start `plank`
+
+```bash
+dconf write /net/launchpad/plank/docks/dock1/theme "'Transparent'"
+mkdir -p ~/.config/autostart/
+cp /usr/share/applications/plank.desktop ~/.config/autostart/
+```
+
+#### Keyboard shortcuts
+* Go to `Settings->Keyboard`
+* Go to `Application Shortcuts`
+* Add a new shortcut for `xfce4-screenshooter --fullscreen` for the `Print` key
+* Add a new shortcut for `xfce4-popup-whiskermenu` for the `Super/Windows` key
+* Change the shortcut for the `light-locker-command -l` for the `Ctrl+Alt+L` key
+* Remove the `Alt+F1`, `Alt+F2` and `Alt+F3` shortcuts
+* Go to `Layout`
+* Make sure to `Use system defaults` and set the X11 keyboard config properly
+* TODO screen of button
+
+```bash
+xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Print -s "xfce4-screenshooter --fullscreen"
+xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Super_L -s "xfce4-popup-whiskermenu"
+xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F1" -r
+xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F2" -r
+xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F3" -r
+```
+
+#### NetworkManager
+```bash
+sudo systemctl disable dhcpcd
+sudo systemctl stop dhcpcd
+sudo systemctl start NetworkManager
+sudo systemctl enable NetworkManager
+```
+
+#### Xfce Tweaks
+* Go to `Settings->Window Manager Tweaks`
+* Go to `Cycling`
+* Enable `Cycle through windows on all workspaces`
+* Disable `Draw frame around selected windows while cycling`
+* Go to `Accessibility`
+* Disable `Use mouse wheel on tile bar to roll up the window`
+* Go to `Workspaces`
+* Disable `Use the mouse wheel on the desktop to switch workspaces`
+* Go to `Compositor`
+* Disable `Show shadows under dock windows` to get rid of the sticky horizontal line
+* Enable `Synchronize drawing to the vertical blank`
+* Or disable compositing and use [compton](http://duncanlock.net/blog/2013/06/07/how-to-switch-to-compton-for-beautiful-tear-free-compositing-in-xfce/) instead. TODO use compton instead
+
+* Set the window button layout to the left in `Settings->Window Manager->Style` under `Button layout`
+
+* Go to `Settings->Session and Startup`
+* Go to `General`
+* Disable `Automatically save session on logout`
+* Go to `Session`
+* Hit `Clear saved session`
+
+* Go to `Settings->Workspaces`
+* Set `Number of workspaces` to `1`
+
+```bash
+xfconf-query -c xfwm4 -p /general/cycle_workspaces -s true
+xfconf-query -c xfwm4 -p /general/cycle_draw_frame -s false
+xfconf-query -c xfwm4 -p /general/mousewheel_rollup -s false
+xfconf-query -c xfwm4 -p /general/scroll_workspaces -s false
+xfconf-query -c xfwm4 -p /general/show_dock_shadow -s false
+
+xfconf-query -c xfce4-session -p /general/AutoSave -s false
+rm -f ~/.cache/sessions/xfce4-session-*
+
+xfconf-query -c xfwm4 -p /general/workspace_count -s 1
+```
+
+### Programs
+
+#### Thunar Filemanager
+* Open Thunar
+* Go to `Edit->Preferences->Side Pane`
+* Set all `Icon Size` to `Very Small`
+* Go to `Behavior`
+* Enable `Middle Click->Open folder in new tab`
+
+* Go to `Edit->Configure custom actions...`
+* Add a search entry `Search`: `Search this folder for files using Catfish`
+* Install `catfish mlocate`
+
+| Name   | Command           | File patterns | Appears if selection contains |
+|--------|-------------------|---------------|-------------------------------|
+| Search | catfish --path=%f | *             | Directories                   |
+
+```bash
+echo "Configuring file manager..."
+xfconf-query -c thunar -p /shortcuts-icon-size -s "THUNAR_ICON_SIZE_SMALLEST"
+xfconf-query -c thunar -p /tree-icon-size -s "THUNAR_ICON_SIZE_SMALLEST"
+xfconf-query -c thunar -p /misc-middle-click-in-tab -s true
+```
+
+#### Terminal
+* Open a Terminal and go to `Edit->Preferences`
+* Go to `Appearance`
+* Set `Font` to `Monospace 11`
+* Set the `Background` to `Transparent background` with `Transparency 0.95`
+* Go to `Colors`
+* Set `Background color` to the Arc window color (#2F343F)
+* Set `Cursor color` to the Arc text color (#AAAAAA)
+* Set `Tab activity color` to The Arc close button color (#FF5555)
+* You can also drop the colors from the `Palette`
+
+#### Intel driver
+There is no need in installing the intel driver, as the kernel
+[already supports the intel chipset even better.](https://www.reddit.com/r/archlinux/comments/4cojj9/it_is_probably_time_to_ditch_xf86videointel/)
+
+#### Network Manager
+##### Dns Caching
+Install `dnsmasq` and enable it:
+
+```bash
+sudo nano /etc/NetworkManager/NetworkManager.conf
+[main]
+...
+dns=dnsmasq
+
+sudo systemctl restart NetworkManager.service
+```
+
+#### Libre Office
+##### Fix Arc GTK theme
+```bash
+sudo sed -i '/export SAL_USE_VCLPLUGIN=gtk$/s/^#//g' /etc/profile.d/libreoffice-fresh.sh
+```
