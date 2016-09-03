@@ -33,7 +33,8 @@
   * [Watterott HDMI Display](https://github.com/watterott/HDMI-Display)
 * Linux
   * [Elementary OS](https://elementary.io/)
-  * [Arch](Arch-Linux)
+  * [ArchLinux](Arch-Linux)
+    * [Xfce4 Customization](Xfce4-Desktop-Environment-Customization)
   * [Raspberry](RaspberryPi-Commands)
     * [USB-Gadget](Raspberry-Pi-USB-Gadget-Tutorial)
     * [WLAN Access Point](Raspberry-WLAN-Access-Point-Tutorial)
