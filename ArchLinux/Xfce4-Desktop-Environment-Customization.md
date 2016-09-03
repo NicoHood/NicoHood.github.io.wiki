@@ -206,13 +206,12 @@ Install the Arc gtk and icon theme. Arc theme and icons have to be installed
 from AUR or from git. See the official build instructions for the most up to
 date installation instructions. You can use `elementary` as icon theme fallback.
 
-* Go to `Settings->Appearance`
-* Go to `Style`
-* Enable the theme (Arc-Darker)
 * Go to `Settings->Window Manager`
 * Go to `Style`
 * Enable the theme (Arc-Darker)
 * Go to `Settings->Appearance`
+* Go to `Style`
+* Enable the theme (Arc-Darker)
 * Go to `Icons`
 * Enable the theme (Arc)
 * Go to `Settings->LightDM GTK+ Greeter settings`
