@@ -146,8 +146,8 @@ sudo sed -i '/export SAL_USE_VCLPLUGIN=gtk/s/^#//g' /etc/profile.d/libreoffice-f
 
 ```bash
 # Install yaourt from a non root user!
-sudo pacman -Syy
-sudo pacman -S git base-devel
+sudo pacman -Syyu
+sudo pacman -S --needed git base-devel
 mkdir yaourt && cd yaourt
 git clone https://aur.archlinux.org/package-query.git
 git clone https://aur.archlinux.org/yaourt.git
