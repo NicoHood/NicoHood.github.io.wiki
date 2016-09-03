@@ -32,8 +32,7 @@ above. Not all packages of the xfce4 groups were used here.
 # X-Org
 # Also install special acceleration drivers for your graphics card:
 # https://wiki.archlinux.org/index.php/xorg
- # TODO xf86-video?
-PKG_DESKTOP+="xorg-server mesa xf86-video"
+PKG_DESKTOP+="xorg-server mesa mesa-libgl xf86-input-libinput xf86-video-fbdev"
 
 # Lightdm
 PKG_DESKTOP+="lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings "
@@ -67,7 +66,7 @@ PKG_DESKTOP+="xfce4-whiskermenu-plugin alacarte "
 
 # Xfce4 panel plugins
 PKG_DESKTOP+="nm-connection-editor xfce4-xkb-plugin xfce4-cpugraph-plugin "
-PKG_DESKTOP+="xfce4-cpugraph-plugin xfce4-genmon-plugin xfce4-sensors-plugin "
+PKG_DESKTOP+="xfce4-genmon-plugin xfce4-sensors-plugin "
 
 # Install other DE related tools/plugins (also see xfce4-goodies)
 PKG_DESKTOP+="dconf-editor xdg-user-dirs xfce4-notifyd "
@@ -87,6 +86,27 @@ Thanks why I've mainly focused on setting the settings via GUI only.
 The commands are just optional for legacy purposes, not all will work.
 
 You might need to restart the session or PC that the changes take affect.
+
+#### Raspberry Pi
+On the Raspberry Pi you first want to configure your monitor before you start
+using the DE. This can be done via editing `/boot/config.txt`. Important
+settings are summarized below:
+
+```
+# General display setting
+disable_overscan=1
+hdmi_force_hotplug=1
+disable_splash=1
+
+# A higher color depth only increases the gpu mem by 4mb, also for kodi
+# But the desktop backgrounds and web pages will look way better
+# sudo /opt/vc/bin/vcdbg reloc
+framebuffer_depth=32
+framebuffer_ignore_alpha=1
+
+# For more information visit:
+# https://www.raspberrypi.org/documentation/configuration/config-txt.md
+```
 
 #### Lightdm
 ```bash
@@ -204,7 +224,7 @@ cp /usr/share/applications/plank.desktop ~/.config/autostart/
 * Remove the `Alt+F1`, `Alt+F2` and `Alt+F3` shortcuts
 * Go to `Layout`
 * Make sure to `Use system defaults` and set the X11 keyboard config properly
-* TODO screen of button
+* TODO screen off button
 
 ```bash
 xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Print -s "xfce4-screenshooter --fullscreen"
