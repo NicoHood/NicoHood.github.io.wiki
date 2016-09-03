@@ -1,5 +1,9 @@
 This page describes my notes when using arch linux. Those settings even work with the Raspberry Pi 3. You can get a very fancy and even fast GUI for it too. But also for x64 PCs those settings give a very nice setup. **I am still an arch beginner. Consider this as my personal notes/settings/summary which might not be useful for you.** Most information can be found in the Arch wiki.
 
+**This Page is very old. I will update it when I got time, possibly never. However the basic concept is still the same, I am just worried that some of my instructions were bad, cause at that time I was really new to arch. So use it with caution. Here is a sample screenshot:**
+
+![xfce](pictures/Xfce4.png)
+
 ### Arch Installation
 TODO for live cd. Raspi has pretty straight forward instructions.
 
