@@ -1,5 +1,4 @@
-* [Home](https://github.com/NicoHood/NicoHood.github.io/wiki)
-* [Website](http://www.nicohood.de)
+* [Home](http://www.nicohood.de)
 * [Old Blog Posts](https://github.com/NicoHood/NicoHood.github.io/wiki/Blog-Posts)
 * [Support/Contact](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact)
   * [Github](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#github)
@@ -31,15 +30,10 @@
   * [Arduino sketches](https://github.com/nickgammon/arduino_sketches)
   * [NOOBs](https://github.com/raspberrypi/noobs)
   * [Watterott HDMI Display](https://github.com/watterott/HDMI-Display)
-* Linux
-  * [Elementary OS](https://elementary.io/)
-  * [ArchLinux](Arch-Linux)
-    * [Xfce4 Customization](Xfce4-Desktop-Environment-Customization)
-  * [Raspberry](RaspberryPi-Commands)
-    * [USB-Gadget](Raspberry-Pi-USB-Gadget-Tutorial)
-    * [WLAN Access Point](Raspberry-WLAN-Access-Point-Tutorial)
-    * [Debian Encrypt Root Partition](Raspberry-Pi-Encrypt-Root-Partition-Tutorial)
-    * [Arch Encrypted Btrfs Root](https://github.com/NicoHood/NicoHood.github.io/wiki/Raspberry-Pi-Encrypted-Btrfs-Root)
-  * [Atom](Atom)
-  * Commands
-  * Links
+* ArchLinux
+  * [Xfce4 Customization](Xfce4-Desktop-Environment-Customization)
+* [Raspberry](RaspberryPi-Commands)
+  * [USB-Gadget](Raspberry-Pi-USB-Gadget-Tutorial)
+  * [WLAN Access Point](Raspberry-WLAN-Access-Point-Tutorial)
+  * [Debian Encrypt Root Partition](Raspberry-Pi-Encrypt-Root-Partition-Tutorial)
+  * [Arch Encrypted Btrfs Root](https://github.com/NicoHood/NicoHood.github.io/wiki/Raspberry-Pi-Encrypted-Btrfs-Root)
