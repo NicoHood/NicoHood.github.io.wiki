@@ -66,7 +66,7 @@ PKG_DESKTOP+="xfce4-whiskermenu-plugin alacarte "
 
 # Xfce4 panel plugins
 PKG_DESKTOP+="nm-connection-editor xfce4-xkb-plugin xfce4-cpugraph-plugin "
-PKG_DESKTOP+="xfce4-genmon-plugin xfce4-sensors-plugin "
+PKG_DESKTOP+="xfce4-genmon-plugin xfce4-sensors-plugin xfce4-notes-plugin "
 
 # Install other DE related tools/plugins (also see xfce4-goodies)
 PKG_DESKTOP+="dconf-editor xdg-user-dirs xfce4-notifyd "
@@ -80,6 +80,7 @@ sudo pacman -S --needed ${PKG_DESKTOP}
 * [Arc Icon Theme](https://aur.archlinux.org/packages/arc-icon-theme/)
 
 Add this to the `arc-icon-theme` `PKGBUILD`:
+
 ```bash
 prepare() {
 	# Add moka, faba and elementary theme as fallback theme
@@ -141,38 +142,44 @@ sudo systemctl enable lightdm.service
 ### Panel
 * Use the default panel layout when starting xfce for the first time
 * Go to `Settings->Panel`
-* Delete the bottom panel
+* Delete the bottom panel with `-`
+* Only for setups with more than two monitors:
 * Select the top panel
-* Select position `auto`
+* Go to `Display`
+* Set `Output` to `auto`
 * Unlock the panel, move it to the desired monitor and lock again
 
 ### Whiskermenu
 * Go to `Settings->Panel->Items`
 * Add `whiskermenu` and remove the normal ` Application menu`
-* Configure whisker menu
+* Configure whisker menu (Select whiskermenu and click the edit button)
 * Set `Appearance->PanelButton->Display` to `Icon and title`
-* Set `Behavior->Menu` with `Switch categories by hovering` and `Position categories next to panel button`
+* Set `Behavior->Menu` with `Switch categories by hovering` and
+  `Position categories next to panel button`
 * Set `Commands->Lock Screen` to `light-locker-command -l`
 * Set `Commands->Switch Users` to `dm-tool switch-to-greeter`
 * Set `Commands->Edit Applications` to `alacarte`
 * Disable `Commands->Edit Profile`
 
 ### Panel Plugins
-* Edit the `Action Buttons` entry in `Settings->Panel->Items`.
+* Edit the `Action Buttons` entry in `Settings->Panel->Items`
 * Set `Appearance` to `Action Buttons` and only check `Log Out...`
 
-* Add `Keyboard Layouts` in `Settings->Panel->Items` and set it to `text`, `small`, `globally`.
+* Add `Keyboard Layouts` in `Settings->Panel->Items` and set it to `text`,
+  `small`, `globally`
 
-* Add `Power Manager Plugin` in `Settings->Panel->Items`.
+* Add `Power Manager Plugin` in `Settings->Panel->Items`
 
 * Add `CPU Graph` in `Settings->Panel->Items`
+* Configure CPU Graph (Select CPU Graph and click the edit button)
 * Pick the color of the task bar (`#2B2E37`) as `Background`
-* Pick the close button color (`#CC575D`) as `Color `
+* Pick the close button color (`#CC575D`) as `Color 1`
 * In `Advanced` set `Width` to `64`
 * Set `Associated command` to `gnome-system-monitor`
-* Only check the `show border` box and uncheck all other options.
+* Only check the `show border` box and uncheck all other options
 
 * Add `Notes`
+* Configure Notes (Select Notes and click the edit button)
 * Set `Tabs position` to `Top`
 * Set `Background` to `GTK+`
 * Set `Font` to `Monospace 10`
@@ -190,7 +197,8 @@ sudo systemctl enable lightdm.service
 ```bash
 sudo cp glacier.jpg /usr/share/backgrounds/xfce/glacier.jpg
 xfconf-query -c xfce4-desktop -p /desktop-icons/style -s 0
-xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image -s "/usr/share/backgrounds/xfce/glacier.jpg"
+xfconf-query -c xfce4-desktop -s "/usr/share/backgrounds/xfce/glacier.jpg" \
+-p /backdrop/screen0/monitor0/workspace0/last-image
 ```
 
 ### Theme
@@ -242,24 +250,26 @@ For example first press `Print` and then `Alt` to trigger the setting.
 Some other keys may only be available on keyboard with media keys.
 * Go to `Settings->Keyboard`
 * Go to `Application Shortcuts`
-* Add a new shortcut for `xfce4-screenshooter --fullscreen` for the `Print` key
-* Add a new shortcut for `xfce4-popup-whiskermenu` for the `Super+Space` key
-* Add a new shortcut for `xset dpms force off` for the `XF86Sleep` key
-* Add a new shortcut for `exo-open --launch TerminalEmulator` for the `Super+T` key
-* Add a new shortcut for `exo-open --launch FileManager` for the `Super+E` key
-* Add a new shortcut for `exo-open --launch FileManager` for the `XF86Explorer` key
-* Add a new shortcut for `gnome-calculator` for the `XF86Calculator` key
-* Add a new shortcut for `exo-open --launch WebBrowser` for the `XF86HomePage` key
-* Add a new shortcut for `xfce4-screenshooter --window` for the `Alt+Print` key
-* Add a new shortcut for `xfce4-screenshooter --region` for the `Ctrl+Print` key
-* Change the shortcut for the `light-locker-command -l` for the `Ctrl+Alt+L` key
-* Remove the `Alt+F1`, `Alt+F2`, `Alt+F3` and `xflock4` shortcuts
+* Add a new shortcut `xfce4-screenshooter --fullscreen` for the `Print` key
+* Add a new shortcut `xfce4-popup-whiskermenu` for the `Super+Space` key
+* Add a new shortcut `xset dpms force off` for the `XF86Sleep` key
+* Add a new shortcut `exo-open --launch TerminalEmulator` for the `Super+T` key
+* Add a new shortcut `exo-open --launch FileManager` for the `Super+E` key
+* Add a new shortcut `exo-open --launch FileManager` for the `XF86Explorer` key
+* Add a new shortcut `gnome-calculator` for the `XF86Calculator` key
+* Add a new shortcut `exo-open --launch WebBrowser` for the `XF86HomePage` key
+* Add a new shortcut `xfce4-screenshooter --window` for the `Alt+Print` key
+* Add a new shortcut `xfce4-screenshooter --region` for the `Ctrl+Print` key
+* Change the shortcut `light-locker-command -l` for the `Ctrl+Alt+L` key
+* Remove `Alt+F1`, `Alt+F2`, `Alt+F3` and `xflock4` shortcuts
 * Go to `Layout`
 * Make sure to `Use system defaults` and set the X11 keyboard config properly
 
 ```bash
-xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Print -s "xfce4-screenshooter --fullscreen"
-xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Super_L -s "xfce4-popup-whiskermenu"
+xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Print \
+-s "xfce4-screenshooter --fullscreen"
+xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Super_L \
+-s "xfce4-popup-whiskermenu"
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F1" -r
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F2" -r
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F3" -r
@@ -267,7 +277,7 @@ xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F3" -r
 
 ### NetworkManager
 ```bash
-# Enable dns caching
+# Enable DNS caching
 sudo sed -i 's/^dns=.*/dns=dnsmasq/' /etc/NetworkManager/NetworkManager.conf
 
 # Replace dhcpcd with NetworkManager
@@ -275,16 +285,6 @@ sudo systemctl disable dhcpcd
 sudo systemctl stop dhcpcd
 sudo systemctl start NetworkManager
 sudo systemctl enable NetworkManager
-```
-
-#### Dns Caching
-```bash
-sudo nano /etc/NetworkManager/NetworkManager.conf
-[main]
-...
-dns=dnsmasq
-
-sudo systemctl restart NetworkManager.service
 ```
 
 ### Xfce Tweaks
@@ -297,12 +297,12 @@ sudo systemctl restart NetworkManager.service
 * Go to `Workspaces`
 * Disable `Use the mouse wheel on the desktop to switch workspaces`
 * Go to `Compositor`
-* Disable `Show shadows under dock windows` to get rid of the sticky horizontal line
+* Disable `Show shadows under dock windows` to remove the sticky horizontal line
 * Enable `Synchronize drawing to the vertical blank`
 * Or disable compositing and use compton instead:
 * Go to `Settings->Session and Startup`
 * Go to `Application Autostart`
-* Add and entry `Compton` with the command `compton` and description `Compositor for X11`
+* Add entry: `Compton`, `Compositor for X11`, `compton`
 * Start `compton`
 
 * Go to `Settings->Window Manager->Style->Button layout`
@@ -387,5 +387,6 @@ There is no need in installing the intel driver, as the kernel
 ### Libre Office
 ```bash
 # Fix GTK themes
-sudo sed -i '/export SAL_USE_VCLPLUGIN=gtk$/s/^#//g' /etc/profile.d/libreoffice-fresh.sh
+sudo sed -i '/export SAL_USE_VCLPLUGIN=gtk$/s/^#//g' \
+/etc/profile.d/libreoffice-fresh.sh
 ```
