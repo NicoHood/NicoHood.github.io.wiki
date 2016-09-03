@@ -1,3 +1,5 @@
+Archlinux tutorial will follow and will be much simpler.
+
 * [Installation Instructions](#installation-instructions)
 * [Generate new password + QR code every day](#generate-new-password--qr-code-every-day)
 * [Links](#links)
