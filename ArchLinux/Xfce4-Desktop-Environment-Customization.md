@@ -83,7 +83,7 @@ Add this to the `arc-icon-theme` `PKGBUILD`:
 ```bash
 prepare() {
 	# Add moka, faba and elementary theme as fallback theme
-	cd "$srcdir/${pkgname}-${pkgver}"
+	cd "${srcdir}/${pkgname}-${pkgver}"
 	sed -i "s/Inherits=.*/Inherits=Moka,Faba,elementary,Adwaita,gnome,hicolor/" Arc/index.theme
 }
 ```
