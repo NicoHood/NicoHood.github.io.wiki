@@ -249,21 +249,29 @@ To configure some keys you first need to press the key, than the modifier.
 For example first press `Print` and then `Alt` to trigger the setting.
 Some other keys may only be available on keyboard with media keys.
 * Go to `Settings->Keyboard`
-* Go to `Application Shortcuts`
-* Add a new shortcut `xfce4-screenshooter --fullscreen` for the `Print` key
-* Add a new shortcut `xfce4-popup-whiskermenu` for the `Super+Space` key
-* Add a new shortcut `xset dpms force off` for the `XF86Sleep` key
-* Add a new shortcut `exo-open --launch TerminalEmulator` for the `Super+T` key
-* Add a new shortcut `exo-open --launch FileManager` for the `Super+E` key
-* Add a new shortcut `exo-open --launch FileManager` for the `XF86Explorer` key
-* Add a new shortcut `gnome-calculator` for the `XF86Calculator` key
-* Add a new shortcut `exo-open --launch WebBrowser` for the `XF86HomePage` key
-* Add a new shortcut `xfce4-screenshooter --window` for the `Alt+Print` key
-* Add a new shortcut `xfce4-screenshooter --region` for the `Ctrl+Print` key
-* Change the shortcut `light-locker-command -l` for the `Ctrl+Alt+L` key
-* Remove `Alt+F1`, `Alt+F2`, `Alt+F3` and `xflock4` shortcuts
 * Go to `Layout`
 * Make sure to `Use system defaults` and set the X11 keyboard config properly
+* Go to `Application Shortcuts`
+* Make sure your keyboard shortcut table looks like this:
+
+| Command                            | Shortcut       |
+|------------------------------------|----------------|
+| exo-open --launch FileManager      | XF86Explorer   |
+| exo-open --launch FileManager      | Super+E        |
+| exo-open --launch MailReader       | XF86Mail       |
+| exo-open --launch TerminalEmulator | Super+T        |
+| exo-open --launch WebBrowser       | XF86HomePage   |
+| exo-open --launch WebBrowser       | XF86WWW        |
+| gnome-calculator                   | XF86Calculator |
+| light-locker-command -l            | Ctrl+Alt+L     |
+| xfce4-display-settings --minimal   | Super+P        |
+| xfce4-display-settings --minimal   | XF86Display    |
+| xfce4-popup-whiskermenu            | Super+Space    |
+| xfce4-screenshooter --fullscreen   | Print          |
+| xfce4-screenshooter --region       | Ctrl+Print     |
+| xfce4-screenshooter --window       | Alt+Print      |
+| xfdesktop --menu                   | Ctrl+Escape    |
+| xset dpms force off                | XF86Sleep      |
 
 ```bash
 xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Print \
