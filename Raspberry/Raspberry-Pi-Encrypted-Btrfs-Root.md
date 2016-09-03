@@ -18,7 +18,7 @@ running while you are installing the system as it causes mount problems.
 
 ```bash
 # Update existing installation, make sure to run the newest kernel and reboot
-sudo pacman -Syyu
+sudo pacman -Syu
 sudo pacman -S btrfs-progs dosfstools
 sudo reboot
 
@@ -106,7 +106,7 @@ genfstab -U /mnt | sudo tee /mnt/etc/fstab
 
 # Chroot into the new system. Attention! You are now root!
 sudo arch-chroot /mnt /bin/bash
-pacman -Syyu
+pacman -Syu
 pacman -S mkinitcpio btrfs-progs sudo bash-completion
 
 # Add mkinitcpio configs and generate initramfs

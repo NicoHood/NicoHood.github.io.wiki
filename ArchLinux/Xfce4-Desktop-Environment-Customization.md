@@ -39,21 +39,21 @@ PKG_DESKTOP+="lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings "
 PKG_DESKTOP+="accountsservice light-locker "
 
 # Xfce4
-PKG_DESKTOP+="exo garcon gtk-xfce-engine xfce4-panel "
-PKG_DESKTOP+="xfce4-power-manager xfce4-session xfce4-settings xfconf xfdesktop "
-PKG_DESKTOP+="xfwm4 xfce4-terminal compton "
+PKG_DESKTOP+="exo garcon gtk-xfce-engine xfce4-panel xfwm4 xfce4-terminal "
+PKG_DESKTOP+="xfce4-power-manager xfce4-session xfce4-settings xfconf "
+PKG_DESKTOP+="xfdesktop compton "
 
 # File manager
-PKG_DESKTOP+="thunar thunar-volman thunar-archive-plugin thunar-media-tags-plugin "
-PKG_DESKTOP+="catfish mlocate gvfs udisks udisks2 file-roller "
-PKG_DESKTOP+="tumbler ffmpegthumbnailer freetype2 libgsf libopenraw poppler-glib "
+PKG_DESKTOP+="thunar thunar-volman thunar-archive-plugin tumbler file-roller "
+PKG_DESKTOP+="catfish mlocate gvfs udisks udisks2 thunar-media-tags-plugin "
+PKG_DESKTOP+="ffmpegthumbnailer freetype2 libgsf libopenraw poppler-glib "
 
 # Sound
 PKG_DESKTOP+="xfce4-mixer gstreamer0.10-good-plugins pulseaudio paprefs "
 PKG_DESKTOP+="pavucontrol alsa-utils "
 
 # (Fallback) Themes
-PKG_DESKTOP+="gnome-themes-standard gtk-engine-murrine elementary-icon-theme numix-themes "
+PKG_DESKTOP+="gnome-themes-standard gtk-engine-murrine elementary-icon-theme "
 
 # Network
 PKG_DESKTOP+="networkmanager network-manager-applet dnsmasq "
@@ -84,7 +84,7 @@ sudo pacman -S --needed ${PKG_DESKTOP}
 sed -i "s/Inherits=.*/Inherits=elementary,Adwaita,gnome,hicolor/" Arc/index.theme
 ```
 
-### Configuration
+## Configuration
 Not all options can be set via command line or GUI. Sometimes you have to mix.
 On a clean install some commands might fail because no config file exists yet.
 Thanks why I've mainly focused on setting the settings via GUI only.
@@ -92,8 +92,8 @@ The commands are just optional for legacy purposes, not all will work.
 
 You might need to restart the session or PC that the changes take affect.
 
-#### Raspberry Pi
-##### Config.txt
+### Raspberry Pi
+#### Config.txt
 On the Raspberry Pi you first want to configure your monitor before you start
 using the DE. This can be done via editing `/boot/config.txt`. Important
 settings are summarized below:
@@ -114,9 +114,18 @@ framebuffer_ignore_alpha=1
 # https://www.raspberrypi.org/documentation/configuration/config-txt.md
 ```
 
-# TODO add /opt/vc to global PATH
+#### Tools
+To make use of tools as `tvservice` you can add `/opt/vc/bin` to your $PATH.
 
-#### Lightdm
+```bash
+# Global, all users
+echo "export PATH=${PATH}:/opt/vc/bin" | sudo tee -a /etc/bash.bashrc
+
+# Current user only
+echo "export PATH=${PATH}:/opt/vc/bin" >> ~/.bashrc
+```
+
+### Lightdm
 ```bash
 # Try DE first to see if it works
 sudo systemctl start lightdm.service
@@ -125,7 +134,7 @@ sudo systemctl start lightdm.service
 sudo systemctl enable lightdm.service
 ```
 
-#### Panel
+### Panel
 * Use the default panel layout when starting xfce for the first time
 * Go to `Settings->Panel`
 * Delete the bottom panel
@@ -133,7 +142,7 @@ sudo systemctl enable lightdm.service
 * Select position `auto`
 * Unlock the panel, move it to the desired monitor and lock again
 
-##### Whiskermenu
+### Whiskermenu
 * Go to `Settings->Panel->Items`
 * Add `whiskermenu` and remove the normal ` Application menu`
 * Configure whisker menu
@@ -144,7 +153,7 @@ sudo systemctl enable lightdm.service
 * Set `Commands->Edit Applications` to `alacarte`
 * Disable `Commands->Edit Profile`
 
-##### Panel Plugins
+### Panel Plugins
 * Edit the `Action Buttons` entry in `Settings->Panel->Items`.
 * Set `Appearance` to `Action Buttons` and only check `Log Out...`
 
@@ -164,7 +173,7 @@ sudo systemctl enable lightdm.service
 * Set `Background` to `GTK+`
 * Set `Font` to `Monospace 10`
 
-#### Wallpaper
+### Wallpaper
 * [Download the wallpaper](https://pixabay.com/en/glacier-mountain-snow-hillside-869593/)
 * Move the wallpaper to `/usr/share/backgrounds/xfce/`
 * Go to `Settings->Desktop`
@@ -180,7 +189,7 @@ xfconf-query -c xfce4-desktop -p /desktop-icons/style -s 0
 xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image -s "/usr/share/backgrounds/xfce/glacier.jpg"
 ```
 
-#### Theme
+### Theme
 Install the Arc gtk and icon theme. Arc theme and icons have to be installed
 from AUR or from git. See the official build instructions for the most up to
 date installation instructions. You can use `elementary` as icon theme fallback.
@@ -209,7 +218,7 @@ xfconf-query -c xsettings -p /Net/IconThemeName -s "Arc"
 sudo nano /etc/lightdm/lightdm-gtk-greeter.conf
 ```
 
-#### Plank
+### Plank
 * Install `plank`
 * Call `plank --preferences` to set the `Transparent` theme
 * Go to `Settings->Session and Startup`
@@ -223,16 +232,26 @@ mkdir -p ~/.config/autostart/
 cp /usr/share/applications/plank.desktop ~/.config/autostart/
 ```
 
-#### Keyboard shortcuts
+### Keyboard shortcuts
+To configure some keys you first need to press the key, than the modifier.
+For example first press `Print` and then `Alt` to trigger the setting.
+Some other keys may only be available on keyboard with media keys.
 * Go to `Settings->Keyboard`
 * Go to `Application Shortcuts`
 * Add a new shortcut for `xfce4-screenshooter --fullscreen` for the `Print` key
-* Add a new shortcut for `xfce4-popup-whiskermenu` for the `Super/Windows` key
+* Add a new shortcut for `xfce4-popup-whiskermenu` for the `Super+Space` key
+* Add a new shortcut for `xset dpms force off` for the `XF86Sleep` key
+* Add a new shortcut for `exo-open --launch TerminalEmulator` for the `Super+T` key
+* Add a new shortcut for `exo-open --launch FileManager` for the `Super+E` key
+* Add a new shortcut for `exo-open --launch FileManager` for the `XF86Explorer` key
+* Add a new shortcut for `gnome-calculator` for the `XF86Calculator` key
+* Add a new shortcut for `exo-open --launch WebBrowser` for the `XF86HomePage` key
+* Add a new shortcut for `xfce4-screenshooter --window` for the `Alt+Print` key
+* Add a new shortcut for `xfce4-screenshooter --region` for the `Ctrl+Print` key
 * Change the shortcut for the `light-locker-command -l` for the `Ctrl+Alt+L` key
-* Remove the `Alt+F1`, `Alt+F2` and `Alt+F3` shortcuts
+* Remove the `Alt+F1`, `Alt+F2`, `Alt+F3` and `xflock4` shortcuts
 * Go to `Layout`
 * Make sure to `Use system defaults` and set the X11 keyboard config properly
-* TODO screen off button
 
 ```bash
 xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Print -s "xfce4-screenshooter --fullscreen"
@@ -242,15 +261,29 @@ xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F2" -r
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F3" -r
 ```
 
-#### NetworkManager
+### NetworkManager
 ```bash
+# Enable dns caching
+sudo sed -i 's/^dns=.*/dns=dnsmasq/' /etc/NetworkManager/NetworkManager.conf
+
+# Replace dhcpcd with NetworkManager
 sudo systemctl disable dhcpcd
 sudo systemctl stop dhcpcd
 sudo systemctl start NetworkManager
 sudo systemctl enable NetworkManager
 ```
 
-#### Xfce Tweaks
+#### Dns Caching
+```bash
+sudo nano /etc/NetworkManager/NetworkManager.conf
+[main]
+...
+dns=dnsmasq
+
+sudo systemctl restart NetworkManager.service
+```
+
+### Xfce Tweaks
 * Go to `Settings->Window Manager Tweaks`
 * Go to `Cycling`
 * Enable `Cycle through windows on all workspaces`
@@ -262,9 +295,14 @@ sudo systemctl enable NetworkManager
 * Go to `Compositor`
 * Disable `Show shadows under dock windows` to get rid of the sticky horizontal line
 * Enable `Synchronize drawing to the vertical blank`
-* Or disable compositing and use [compton](http://duncanlock.net/blog/2013/06/07/how-to-switch-to-compton-for-beautiful-tear-free-compositing-in-xfce/) instead. TODO use compton instead
+* Or disable compositing and use compton instead:
+* Go to `Settings->Session and Startup`
+* Go to `Application Autostart`
+* Add and entry `Compton` with the command `compton` and description `Compositor for X11`
+* Start `compton`
 
-* Set the window button layout to the left in `Settings->Window Manager->Style` under `Button layout`
+* Go to `Settings->Window Manager->Style->Button layout`
+* Set the window button layout to `close,minimize,maximize:title`
 
 * Go to `Settings->Session and Startup`
 * Go to `General`
@@ -288,9 +326,9 @@ rm -f ~/.cache/sessions/xfce4-session-*
 xfconf-query -c xfwm4 -p /general/workspace_count -s 1
 ```
 
-### Programs
+## Programs
 
-#### Thunar Filemanager
+### Thunar Filemanager
 * Open Thunar
 * Go to `Edit->Preferences->Side Pane`
 * Set all `Icon Size` to `Very Small`
@@ -312,8 +350,10 @@ xfconf-query -c thunar -p /tree-icon-size -s "THUNAR_ICON_SIZE_SMALLEST"
 xfconf-query -c thunar -p /misc-middle-click-in-tab -s true
 ```
 
-#### Terminal
+### Terminal
 * Open a Terminal and go to `Edit->Preferences`
+* Go to `General`
+* Disable `Scroll single line using Shift-Up/-Down keys`
 * Go to `Appearance`
 * Set `Font` to `Monospace 11`
 * Set the `Background` to `Transparent background` with `Transparency 0.95`
@@ -323,27 +363,25 @@ xfconf-query -c thunar -p /misc-middle-click-in-tab -s true
 * Set `Tab activity color` to The Arc close button color (#FF5555)
 * You can also drop the colors from the `Palette`
 
-# TODO shift for search
+Add history search of the command line to the terminal. Type a previous command
+start and then use `shift` + `up` to search the history filtered with the
+command start. Can also be set local for the user in `~/.inputrc`.
+```bash
+# Global, all users
+echo '"\e[1;2A": history-search-backward' | sudo tee -a /etc/inputrc
+echo '"\e[1;2B": history-search-forward' | sudo tee -a /etc/inputrc
 
-#### Intel driver
+# Current user only
+echo '"\e[1;2A": history-search-backward' >> ~/.inputrc
+echo '"\e[1;2B": history-search-forward' >> ~/.inputrc
+```
+
+### Intel driver
 There is no need in installing the intel driver, as the kernel
 [already supports the intel chipset even better.](https://www.reddit.com/r/archlinux/comments/4cojj9/it_is_probably_time_to_ditch_xf86videointel/)
 
-#### Network Manager
-##### Dns Caching
-Install `dnsmasq` and enable it:
-
+### Libre Office
 ```bash
-sudo nano /etc/NetworkManager/NetworkManager.conf
-[main]
-...
-dns=dnsmasq
-
-sudo systemctl restart NetworkManager.service
-```
-
-#### Libre Office
-##### Fix Arc GTK theme
-```bash
+# Fix GTK themes
 sudo sed -i '/export SAL_USE_VCLPLUGIN=gtk$/s/^#//g' /etc/profile.d/libreoffice-fresh.sh
 ```
