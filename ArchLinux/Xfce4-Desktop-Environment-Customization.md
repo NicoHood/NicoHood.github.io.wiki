@@ -79,6 +79,11 @@ sudo pacman -S --needed ${PKG_DESKTOP}
 * [Arc Gtk Theme](https://aur.archlinux.org/packages/gtk-theme-arc/)
 * [Arc Icon Theme](https://aur.archlinux.org/packages/arc-icon-theme/)
 
+```bash
+# Before you compile gtk-theme-arc add elementary as fallback icon theme
+sed -i "s/Inherits=.*/Inherits=elementary,Adwaita,gnome,hicolor/" Arc/index.theme
+```
+
 ### Configuration
 Not all options can be set via command line or GUI. Sometimes you have to mix.
 On a clean install some commands might fail because no config file exists yet.
@@ -88,6 +93,7 @@ The commands are just optional for legacy purposes, not all will work.
 You might need to restart the session or PC that the changes take affect.
 
 #### Raspberry Pi
+##### Config.txt
 On the Raspberry Pi you first want to configure your monitor before you start
 using the DE. This can be done via editing `/boot/config.txt`. Important
 settings are summarized below:
@@ -107,6 +113,8 @@ framebuffer_ignore_alpha=1
 # For more information visit:
 # https://www.raspberrypi.org/documentation/configuration/config-txt.md
 ```
+
+# TODO add /opt/vc to global PATH
 
 #### Lightdm
 ```bash
@@ -314,6 +322,8 @@ xfconf-query -c thunar -p /misc-middle-click-in-tab -s true
 * Set `Cursor color` to the Arc text color (#AAAAAA)
 * Set `Tab activity color` to The Arc close button color (#FF5555)
 * You can also drop the colors from the `Palette`
+
+# TODO shift for search
 
 #### Intel driver
 There is no need in installing the intel driver, as the kernel
