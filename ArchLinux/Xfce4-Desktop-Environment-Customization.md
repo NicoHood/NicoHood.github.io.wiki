@@ -79,9 +79,13 @@ sudo pacman -S --needed ${PKG_DESKTOP}
 * [Arc Gtk Theme](https://aur.archlinux.org/packages/gtk-theme-arc/)
 * [Arc Icon Theme](https://aur.archlinux.org/packages/arc-icon-theme/)
 
+Add this to the `arc-icon-theme` `PKGBUILD`:
 ```bash
-# Before you compile gtk-theme-arc add elementary as fallback icon theme
-sed -i "s/Inherits=.*/Inherits=elementary,Adwaita,gnome,hicolor/" Arc/index.theme
+prepare() {
+	# Add moka, faba and elementary theme as fallback theme
+	cd "$srcdir/${pkgname}-${pkgver}"
+	sed -i "s/Inherits=.*/Inherits=Moka,Faba,elementary,Adwaita,gnome,hicolor/" Arc/index.theme
+}
 ```
 
 ## Configuration
