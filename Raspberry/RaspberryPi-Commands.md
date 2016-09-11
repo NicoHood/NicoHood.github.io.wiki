@@ -179,7 +179,7 @@ Works in both directions. Don't use Multicast/RTP. No restart required.
 ```bash
 # Both
 sudo apt-get install pavucontrol paprefs pulseaudio
-sudo pacman -S pavucontrol paprefs pulseaudio pulseaudio-zeroconf pulseaudio-jack # TODO not sure if jack is really required
+sudo pacman -S pavucontrol paprefs pulseaudio pulseaudio-zeroconf
 # Remove the volume panel of the lxde desktop as it will make the pulseaudio daemon not work.
 
 # Receiver
@@ -197,6 +197,9 @@ aplay /usr/share/sounds/alsa/Front_Center.wav
 # Kodi
 Settings->System->Audio->Audio output device->ALSA
 Settings->System->Audio->Output configuration->Fixed
+
+# As alternative if videos lagg too much you can use RTP sender/receiver
+# This will not work with a bridged wlan to ethernet as multicast is routed to wlan then.
 ```
 
 Optional Infos (not essentially required)
