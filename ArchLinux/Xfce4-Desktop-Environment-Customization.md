@@ -18,7 +18,7 @@ I've mainly used the following packages for my modifications:
 * [compton](http://duncanlock.net/blog/2013/06/07/how-to-switch-to-compton-for-beautiful-tear-free-compositing-in-xfce/)
 * [elementary-icon-theme](https://www.archlinux.org/packages/community/any/elementary-icon-theme/)
 * [lightdm](https://wiki.archlinux.org/index.php/LightDM)
-* [lightm-locker](https://www.archlinux.org/packages/community/x86_64/light-locker/)
+* [lightdm-locker](https://www.archlinux.org/packages/community/x86_64/light-locker/)
 * [glacier wallpaper](https://pixabay.com/en/glacier-mountain-snow-hillside-869593/)
 
 ### Packages
@@ -32,7 +32,29 @@ above. Not all packages of the xfce4 groups were used here.
 # X-Org
 # Also install special acceleration drivers for your graphics card:
 # https://wiki.archlinux.org/index.php/xorg
-PKG_DESKTOP+="xorg-server mesa mesa-libgl xf86-input-libinput xf86-video-fbdev"
+PKG_DESKTOP+="xorg-server mesa mesa-libgl xf86-input-libinput xf86-video-fbdev "
+PKG_DESKTOP+="xf86-video-vesa gstreamer-vaapi libva-mesa-driver "
+PKG_DESKTOP+="libva-vdpau-driver libx264 "
+
+# Intel
+PKG_DESKTOP+="libva-intel-driver libvdpau-va-gl "
+
+# Nvidia
+PKG_DESKTOP+="xf86-video-nouveau mesa-vdpau "
+
+# ATI
+PKG_DESKTOP+="xf86-video-ati mesa-vdpau  "
+
+# AMD
+PKG_DESKTOP+="xf86-video-amdgpu mesa-vdpau "
+
+# Raspberry Pi
+PKG_DESKTOP+="xf86-video-fbturbo-git "
+
+# Virtual Box
+PKG_DESKTOP+="linux-headers linux-lts-headers "
+PKG_DESKTOP+="virtualbox-guest-utils virtualbox-guest-dkms "
+
 
 # Lightdm
 PKG_DESKTOP+="lightdm lightdm-gtk-greeter lightdm-gtk-greeter-settings "
@@ -50,13 +72,13 @@ PKG_DESKTOP+="ffmpegthumbnailer freetype2 libgsf libopenraw poppler-glib "
 
 # Sound
 PKG_DESKTOP+="xfce4-mixer gstreamer0.10-good-plugins pulseaudio paprefs "
-PKG_DESKTOP+="pavucontrol alsa-utils "
+PKG_DESKTOP+="pavucontrol alsa-utils pulseaudio-zeroconf "
 
 # (Fallback) Themes
 PKG_DESKTOP+="gnome-themes-standard gtk-engine-murrine elementary-icon-theme "
 
 # Network
-PKG_DESKTOP+="networkmanager network-manager-applet dnsmasq "
+PKG_DESKTOP+="networkmanager network-manager-applet dnsmasq avahi nss-mdns "
 
 # Plank dock
 PKG_DESKTOP+="plank "
@@ -124,10 +146,10 @@ To make use of tools as `tvservice` you can add `/opt/vc/bin` to your $PATH.
 
 ```bash
 # Global, all users
-echo "export PATH=${PATH}:/opt/vc/bin" | sudo tee -a /etc/bash.bashrc
+echo 'export PATH=${PATH}:/opt/vc/bin' | sudo tee -a /etc/bash.bashrc
 
 # Current user only
-echo "export PATH=${PATH}:/opt/vc/bin" >> ~/.bashrc
+echo 'export PATH=${PATH}:/opt/vc/bin' >> ~/.bashrc
 ```
 
 ### Lightdm
@@ -186,7 +208,7 @@ sudo systemctl enable lightdm.service
 
 ### Wallpaper
 * [Download the wallpaper](https://pixabay.com/en/glacier-mountain-snow-hillside-869593/)
-* Move the wallpaper to `/usr/share/backgrounds/xfce/`
+* Copy the wallpaper to `/usr/local/share/backgrounds/xfce/`
 * Go to `Settings->Desktop`
 * Go to `Background`
 * Enable the wallpaper for every display
@@ -195,9 +217,9 @@ sudo systemctl enable lightdm.service
 * Also disable all desktop menus in `Settings->Desktop->Menus`
 
 ```bash
-sudo cp glacier.jpg /usr/share/backgrounds/xfce/glacier.jpg
+sudo install -Dm 644 glacier.jpg /usr/local/share/backgrounds/xfce/glacier.jpg
 xfconf-query -c xfce4-desktop -p /desktop-icons/style -s 0
-xfconf-query -c xfce4-desktop -s "/usr/share/backgrounds/xfce/glacier.jpg" \
+xfconf-query -c xfce4-desktop -s "/usr/local/share/backgrounds/xfce/glacier.jpg" \
 -p /backdrop/screen0/monitor0/workspace0/last-image
 ```
 
@@ -216,7 +238,8 @@ date installation instructions. You can use `elementary` as icon theme fallback.
 * Enable the theme (Arc)
 * Go to `Settings->LightDM GTK+ Greeter settings`
 * Select `Arc-Dark` as `Theme`
-* Select the `glacier.jpg` as `Image`
+* Select `Arc` as `Icons`
+* Select the `glacier.jpg` from `/usr/local/share/backgrounds/xfce/` as `Image`
 * Go to `Settings->Mouse and Touchpad`
 * Go to `Theme`
 * Select `elementary` as cursor
@@ -226,11 +249,10 @@ date installation instructions. You can use `elementary` as icon theme fallback.
 xfconf-query -c xfwm4 -p /general/theme -s "Arc-Darker"
 xfconf-query -c xsettings -p /Net/ThemeName -s "Arc-Darker"
 xfconf-query -c xsettings -p /Net/IconThemeName -s "Arc"
-sudo nano /etc/lightdm/lightdm-gtk-greeter.conf
+sudoedit /etc/lightdm/lightdm-gtk-greeter.conf
 ```
 
 ### Plank
-* Install `plank`
 * Call `plank --preferences` to set the `Transparent` theme
 * Go to `Settings->Session and Startup`
 * Go to `Application Autostart`
@@ -240,7 +262,7 @@ sudo nano /etc/lightdm/lightdm-gtk-greeter.conf
 ```bash
 dconf write /net/launchpad/plank/docks/dock1/theme "'Transparent'"
 mkdir -p ~/.config/autostart/
-cp /usr/share/applications/plank.desktop ~/.config/autostart/
+ln -s /usr/share/applications/plank.desktop ~/.config/autostart/plank.desktop
 ```
 
 ### Keyboard shortcuts
@@ -282,7 +304,7 @@ xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F2" -r
 xfconf-query -c xfce4-keyboard-shortcuts -p "/commands/custom/<Alt>F3" -r
 ```
 
-### NetworkManager
+### Network
 ```bash
 # Enable DNS caching
 sudo sed -i 's/^dns=.*/dns=dnsmasq/' /etc/NetworkManager/NetworkManager.conf
@@ -292,6 +314,11 @@ sudo systemctl disable dhcpcd
 sudo systemctl stop dhcpcd
 sudo systemctl start NetworkManager
 sudo systemctl enable NetworkManager
+
+# Enable and start avahi name resolution
+sudo systemctl start avahi-daemon.service
+sudo systemctl enable avahi-daemon.service
+sudo sed -i 's/^hosts: files*/hosts: files mdns_minimal [NOTFOUND=return]/' /etc/nsswitch.conf
 ```
 
 ### Xfce Tweaks
@@ -330,6 +357,7 @@ xfconf-query -c xfwm4 -p /general/cycle_draw_frame -s false
 xfconf-query -c xfwm4 -p /general/mousewheel_rollup -s false
 xfconf-query -c xfwm4 -p /general/scroll_workspaces -s false
 xfconf-query -c xfwm4 -p /general/show_dock_shadow -s false
+xfconf-query -c xfwm4 -p /general/button_layout -s 'CHM|'
 
 xfconf-query -c xfce4-session -p /general/AutoSave -s false
 rm -f ~/.cache/sessions/xfce4-session-*
@@ -365,6 +393,7 @@ xfconf-query -c thunar -p /misc-middle-click-in-tab -s true
 * Open a Terminal and go to `Edit->Preferences`
 * Go to `General`
 * Disable `Scroll single line using Shift-Up/-Down keys`
+* Disable `Scroll on output`
 * Go to `Appearance`
 * Set `Font` to `Monospace 11`
 * Set the `Background` to `Transparent background` with `Transparency 0.95`
