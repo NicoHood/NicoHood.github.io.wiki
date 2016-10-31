@@ -20,7 +20,7 @@ How you can setup your E-Mail client with PGP you can read up anywhere on the in
 and [Gmail](http://googleonlinesecurity.blogspot.de/2014/06/making-end-to-end-encryption-easier-to.html).
 Please search instructions for other providers on google.
 
-This is my public key for **blog[at]nicohood[dot]de**
+This is my public key id for **blog[at]nicohood[dot]de**: `9731 2D5E B9D7 AE7D 0BD4  3073 51DA E9B7 C1AE 9161`
 ```
 -----BEGIN PGP PUBLIC KEY BLOCK-----
 
