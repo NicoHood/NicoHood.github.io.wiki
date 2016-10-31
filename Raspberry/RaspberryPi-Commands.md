@@ -204,6 +204,12 @@ Settings->System->Audio->Output configuration->Fixed
 Open RTP stream with vlc:
 tcpdump # Check which ip and port the stream is sent on
 vlc rtp://@224.0.0.56:46574
+
+Open RTP stream with kodi:
+tcpdump # Check which ip and port the stream is sent on
+Create a file pulseaudio.strm with the content:
+rtp://@224.0.0.56:46574
+http://kodi.wiki/view/Internet_video_and_audio_streams
 ```
 
 Optional Infos (not essentially required)
