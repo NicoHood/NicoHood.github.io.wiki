@@ -200,6 +200,10 @@ Settings->System->Audio->Output configuration->Fixed
 
 # As alternative if videos lagg too much you can use RTP sender/receiver
 # This will not work with a bridged wlan to ethernet as multicast is routed to wlan then.
+
+Open RTP stream with vlc:
+tcpdump # Check which ip and port the stream is sent on
+vlc rtp://@224.0.0.56:46574
 ```
 
 Optional Infos (not essentially required)
