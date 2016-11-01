@@ -38,51 +38,58 @@ sudo fdisk /dev/sda
 
 # Create luks encrypted root partition. Use -i 3000 for higher security.
 sudo cryptsetup luksFormat -c aes-xts-plain64 -s 512 -h sha512 --use-random -i 30000 /dev/sda2
-sudo cryptsetup luksOpen /dev/sda2 cryptroot
+sudo cryptsetup luksOpen /dev/sda2 cryptarch
 
 # Mount btrfs and create subvolumes
-sudo mkfs.btrfs /dev/mapper/cryptroot
-sudo mount /dev/mapper/cryptroot /mnt
+sudo mkfs.btrfs /dev/mapper/cryptarch
+sudo mount /dev/mapper/cryptarch /mnt
 sudo btrfs subvolume create /mnt/@
 sudo btrfs subvolume create /mnt/@home
 sudo btrfs subvolume create /mnt/@snapshots
-sudo umount /mnt
+sudo btrfs subvolume create /mnt/@data
+sudo btrfs subvolume create /mnt/@pkg
+sudo btrfs subvolume create /mnt/@abs
+sudo btrfs subvolume create /mnt/@tmp
+sudo btrfs subvolume create /mnt/@log
+sudo btrfs subvolume create /mnt/@srv
 
 # Remount with proper subvolumes
-sudo mount -o subvol=@ /dev/mapper/cryptroot /mnt
-sudo mkdir /mnt/home
-sudo mkdir /mnt/.snapshots
-sudo mount -o subvol=@home /dev/mapper/cryptroot /mnt/home
-sudo mount -o subvol=@snapshots /dev/mapper/cryptroot /mnt/.snapshots
+sudo umount /mnt
+sudo mount -o subvol=@ /dev/mapper/cryptarch /mnt
 
-# Create some other subvolumes which should get excluded from snapper backups
-sudo mkdir -p /mnt/var/cache/pacman
-sudo btrfs subvolume create /mnt/var/cache/pacman/pkg
-sudo btrfs subvolume create /mnt/var/abs
-sudo btrfs subvolume create /mnt/var/tmp
-sudo btrfs subvolume create /mnt/var/log
-sudo btrfs subvolume create /mnt/srv
+# Create mount points for subvolumes
+sudo mkdir -p /mnt/home
+sudo mkdir -p /mnt/.snapshots
+sudo mkdir -p /mnt/data
+sudo mkdir -p /mnt/var/cache/pacman/pkg
+sudo mkdir -p /mnt/var/abs
+sudo mkdir -p /mnt/var/tmp
+sudo mkdir -p /mnt/var/log
+sudo mkdir -p /mnt/srv
+
+# Mount subvolumes which should get excluded from snapper backups
+sudo mount -o subvol=@home /dev/mapper/cryptarch /mnt/home
+sudo mount -o subvol=@snapshots /dev/mapper/cryptarch /mnt/.snapshots
+sudo mount -o subvol=@data /dev/mapper/cryptarch /mnt/data
+sudo mount -o subvol=@pkg /dev/mapper/cryptarch /mnt/var/cache/pacman/pkg
+sudo mount -o subvol=@abs /dev/mapper/cryptarch /mnt/var/abs
+sudo mount -o subvol=@tmp /dev/mapper/cryptarch /mnt/var/tmp
+sudo mount -o subvol=@log /dev/mapper/cryptarch /mnt/var/log
+sudo mount -o subvol=@srv /dev/mapper/cryptarch /mnt/srv
 
 # Create and mount the FAT filesystem
 sudo mkfs.vfat /dev/sda1
-sudo mkdir /mnt/boot
+sudo mkdir -p /mnt/boot
 sudo mount /dev/sda1 /mnt/boot
-sudo chmod 755 /mnt/boot/
 ```
 
 ## Installation
 To install the new system you have 3 choices:
-* Manually install the system via pacstrap
 * Use the preconfigured Image
 * Transfer an existing installation
+* Manually install the system via pacstrap (not recommended)
 
 ```bash
-# Install packages from source (same packages as in the preconfigured image)
-sudo pacman -S arch-install-scripts
-sudo pacstrap /mnt base crda dialog haveged linux-raspberrypi net-tools \
-openssh raspberrypi-firmware wireless_tools wpa_supplicant
-sync
-
 # Download and extract the root filesystem image from archlinuxarm.org
 cd /tmp
 wget http://archlinuxarm.org/os/ArchLinuxARM-rpi-2-latest.tar.gz
@@ -93,11 +100,20 @@ sync
 sudo pacman -S rsync
 sudo rsync -axAXH --info=progress2 --numeric-ids /source/ /mnt
 sync
+
+# Install packages from source (same packages as in the preconfigured image)
+# Warning: Installation via pacstrap will not work properly as some special
+# settings are missing. Kodi for example will crash with this installation.
+# You also need to add a user, enable dhcpcd, set hostname, locale and timezone.
+#sudo pacman -S arch-install-scripts
+#sudo pacstrap /mnt base crda dialog haveged linux-raspberrypi net-tools \
+#openssh raspberrypi-firmware wireless_tools wpa_supplicant
+#sync
 ```
 
 ## Configuration
-The configuration assumes that you've mounted the sd card root subvolume /@ to
-/mnt and its boot partition to /mnt/boot as described before.
+The configuration assumes that you've mounted the sd card root subvolumes /@ to
+/mnt and its boot partition to /mnt/boot as described above.
 
 ```bash
 # Safe new fstab entries, no need to edit crypttab
@@ -116,89 +132,20 @@ mkinitcpio -k $(uname -r) -g /boot/initrd -c /etc/mkinitcpio.conf
 
 # Configure boot parameters to load the encrypted root
 echo "initramfs initrd followkernel" >> /boot/config.txt
-sed -i "s#root=[^ ]*#cryptdevice=UUID=$(blkid /dev/sda2 -o value -s UUID):cryptroot root=/dev/mapper/cryptroot rootflags=subvol=/@#g" /boot/cmdline.txt
+sed -i "s#root=[^ ]*#cryptdevice=UUID=$(blkid /dev/sda2 -o value -s UUID):cryptarch root=/dev/mapper/cryptarch rootflags=subvol=/@#g" /boot/cmdline.txt
 
 # Enable sudo for group wheel and disable root login
 sed -i '/%wheel.ALL=(ALL) ALL/s/^# //g' /etc/sudoers
+usermod -a -G users alarm
 passwd -l root
 
-# Create alarm user if it does not exist and set its password
-useradd -m -G wheel,users -s /bin/bash alarm
-usermod -a -G users alarm
-passwd alarm
-
-# Enable dhcpcd by default
-systemctl enable dhcpcd.service
-
-# TODO hostname, keyboard layout, timezone, locale
-```
-
-## Applications
-You might want to configure or install some basic software before you leave the
-chroot environment. This contains ssh access, AUR packages, backups and
-config.txt settings.
-
-Be very careful as you are working as root user. All those changes can be made
-on an existing installation too.
-
-### SSH
-```bash
-# Enable basic ssh access for the wheel group
-echo "AllowGroups wheel" >> /etc/ssh/sshd_config
-systemctl enable sshd.socket
-```
-
-### AUR
-Get your system ready for compiling packages from AUR. Install what you wish.
-```bash
-pacman -S base-devel git
-```
-
-### Snapper
-Snapper is used to create snapshots of the local filesystem. You might also want
-to use the boot timer/service from the arch wiki and `snap-pac` on AUR.
-```bash
-# Setup configurations
-pacman -S snapper
-umount /.snapshots
-rm -r /.snapshots
-snapper --no-dbus -c root create-config /
-snapper --no-dbus -c home create-config /home
-mount -a
-chmod 750 /.snapshots
-chown :wheel /.snapshots
-chown :users /home/.snapshots
-
-# Start snapper timers
-systemctl enable snapper-timeline.timer
-systemctl enable snapper-cleanup.timer
-systemctl start snapper-timeline.timer
-systemctl start snapper-cleanup.timer
-
-# Add boot snapshots. See archlinux wiki for details
-nano /etc/systemd/system/snapper-boot.timer
-nano /etc/systemd/system/snapper-boot.service
-systemctl enable snapper-boot.timer
-
-# Install snap-pac (not as root!)
-su - alarm
-git clone https://aur.archlinux.org/snap-pac.git snap-pac
-cd snap-pac
-gpg --keyserver hkp://pgp.mit.edu --recv-keys 0xE4B5E45AA3B8C5C3
-makepkg -sr
-exit
-pacman -U /home/alarm/snap-pac/snap-pac-*-any.pkg.tar.xz
-```
-
-### Config.txt
-You might want to change some other Raspberry Pi related settings in config.txt:
-https://www.raspberrypi.org/documentation/configuration/config-txt.md
-
-## Finish
-```bash
 # Exit and unmount. Now try the new installation.
 # On kernel updates the system will now automatically regenerate the initramfs!
 exit
 sudo umount -R /mnt
 sudo shutdown -h now
 ```
+
+## Applications
+You might want to configure or install some basic software now.
+See [ArchLinux-Applications](ArchLinux-Applications) for more software tipps.

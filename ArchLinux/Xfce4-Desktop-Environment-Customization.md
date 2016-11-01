@@ -22,8 +22,6 @@ I've mainly used the following packages for my modifications:
 * [glacier wallpaper](https://pixabay.com/en/glacier-mountain-snow-hillside-869593/)
 
 ### Packages
-
-#### Official
 The software from the official sources mainly contains packages from xfce4,
 xfce4-goodies, optional dependencies and the other required software listed
 above. Not all packages of the xfce4 groups were used here.
@@ -75,7 +73,7 @@ PKG_DESKTOP+="xfce4-mixer gstreamer0.10-good-plugins pulseaudio paprefs "
 PKG_DESKTOP+="pavucontrol alsa-utils pulseaudio-zeroconf "
 
 # (Fallback) Themes
-PKG_DESKTOP+="gnome-themes-standard gtk-engine-murrine elementary-icon-theme "
+PKG_DESKTOP+="arc-gtk-theme arc-icon-theme gnome-themes-standard gtk-engine-murrine elementary-icon-theme "
 
 # Network
 PKG_DESKTOP+="networkmanager network-manager-applet dnsmasq avahi nss-mdns "
@@ -95,20 +93,6 @@ PKG_DESKTOP+="dconf-editor xdg-user-dirs xfce4-notifyd "
 
 # Install the listed software
 sudo pacman -S --needed ${PKG_DESKTOP}
-```
-
-#### AUR
-* [Arc Gtk Theme](https://aur.archlinux.org/packages/gtk-theme-arc/)
-* [Arc Icon Theme](https://aur.archlinux.org/packages/arc-icon-theme/)
-
-Add this to the `arc-icon-theme` `PKGBUILD`:
-
-```bash
-prepare() {
-	# Add moka, faba and elementary theme as fallback theme
-	cd "${srcdir}/${pkgname}-${pkgver}"
-	sed -i "s/Inherits=.*/Inherits=Moka,Faba,elementary,Adwaita,gnome,hicolor/" Arc/index.theme
-}
 ```
 
 ## Configuration
