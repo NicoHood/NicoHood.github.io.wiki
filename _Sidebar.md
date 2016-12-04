@@ -8,6 +8,7 @@
 * GPG
   * [How to sign sources with GPG in under 5 minutes](https://github.com/NicoHood/NicoHood.github.io/wiki/How-to-sign-sources-with-GPG-in-under-5-minutes)
   * [GPG signatures for source validation](https://github.com/NicoHood/NicoHood.github.io/wiki/GPG-signatures-for-source-validation)
+  * [ArchLinux PKGBUILD Security Improvements](https://github.com/NicoHood/NicoHood.github.io/wiki/ArchLinux-PKGBUILD-Security-Improvements)
 * [Projects Overview](https://github.com/NicoHood?tab=repositories)
   * [HID Project](https://github.com/NicoHood/HID)
   * [HoodLoader2](https://github.com/NicoHood/HoodLoader2)
