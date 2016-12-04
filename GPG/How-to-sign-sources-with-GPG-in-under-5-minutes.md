@@ -88,20 +88,3 @@ You can also [sign the whole git history and its tags](https://help.github.com/c
 ### Email encryption
 You can also use this key for email encryption
 with [enigmail and thunderbird](https://wiki.archlinux.org/index.php/thunderbird#EnigMail_-_Encryption).
-
-### Changing the expiration date
-If your key expires soon you can update the expiration date. Don't forget to
-reupload the key to a key server.
-
-```bash
-gpg --edit-key 9DCA8286C993F474A160CE8A3805EF58CCFDA6AE
-gpg> key 0
-gpg> expire
-1y
-gpg> key 1
-gpg> expire
-1y
-gpg> save
-gpg> quit
-```
-[Read more](https://wiki.archlinux.org/index.php/GnuPG#Key_maintenance)
