@@ -59,7 +59,7 @@ gpg --keyserver hkps://hkps.pool.sks-keyservers.net --recv-keys 9DCA8286C993F474
 [Read more](https://wiki.archlinux.org/index.php/GnuPG#Use_a_keyserver)
 
 ## Sign the sources
-Verify the content of the tarball that you want to sign and then run:
+Type the filename of the tarball that you want to sign and then run:
 ```bash
 gpg --armor --detach-sign mysoftware-0.4.tar.gz
 ```
@@ -69,9 +69,8 @@ To not need to retype your password every time for signing you can also use
 [gpg-agent](https://wiki.archlinux.org/index.php/GnuPG#gpg-agent).
 
 This gives you a file called `mysoftware-0.4.tar.gz.asc` which is the GPG
-signature. You can also rename it to the file ending `.sig`. Publish it along
-with your source tarball and let everyone know to first verify the signature
-after downloading.
+signature. Release it along with your source tarball and let everyone know
+to first verify the signature after downloading.
 
 ```bash
 gpg --verify mysoftware-0.4.tar.gz.asc
