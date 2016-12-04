@@ -5,7 +5,7 @@
 * Sign sources
 
 ##### With GPG you are able to:
-* Sign source tarballs
+* Sign the sources
 * Sign git commits and tags
 * Encrypt and sign emails
 
