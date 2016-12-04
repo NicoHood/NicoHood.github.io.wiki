@@ -2,10 +2,10 @@
 ##### Steps required for signing sources:
 * Generate new GPG key
 * Submit your key to a keyserver
-* Sign sources
+* Sign the sources
 
 ##### With GPG you are able to:
-* Sign the sources
+* Sign source tarballs
 * Sign git commits and tags
 * Encrypt and sign emails
 
@@ -58,7 +58,7 @@ gpg --keyserver hkps://hkps.pool.sks-keyservers.net --recv-keys 9DCA8286C993F474
 ```
 [Read more](https://wiki.archlinux.org/index.php/GnuPG#Use_a_keyserver)
 
-## Sign sources
+## Sign the sources
 Verify the content of the tarball that you want to sign and then run:
 ```bash
 gpg --armor --detach-sign mysoftware-0.4.tar.gz
