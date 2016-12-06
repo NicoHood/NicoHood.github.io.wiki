@@ -5,7 +5,7 @@ As we all know, today more than ever before, it is crucial to be able to trust o
 The Arch Linux team would appreciate it if you would provide us GPG signatures in order to verify easily and quickly of your source code releases.
 
 **Overview of the required tasks:**
-* [ ] Please [create and/or use a 4096-bit RSA keypair](https://wiki.archlinux.org/index.php/GnuPG#Create_key_pair) for the file signing
+* [ ] [Create and/or use a 4096-bit RSA keypair](https://wiki.archlinux.org/index.php/GnuPG#Create_key_pair) for the file signing
 * The key may be used for [email encryption](https://www.enigmail.net/index.php/en/) too
 * Keep your key secret, use a strong unique passphrase for the key
 * [ ] Upload the public key to a key server
