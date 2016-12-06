@@ -12,6 +12,7 @@
 ## Generate new GPG key
 If you don't have a GPG key yet, create a new one first.
 You can use ECC (Curve 25519) or RSA (4096 bits) for a strong key.
+Edit: It was reported the ECC currently does not work with github. You might want to stay with RSA for now.
 
 **Make sure that your secret key is stored somewhere safe and use a unique strong password.**
 
