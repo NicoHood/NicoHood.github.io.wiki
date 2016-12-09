@@ -13,6 +13,7 @@
   * [HID Project](https://github.com/NicoHood/HID)
   * [HoodLoader2](https://github.com/NicoHood/HoodLoader2)
   * [(old) HoodLoader](https://github.com/NicoHood/Hoodloader)
+  * [Guest-WLAN](https://github.com/NicoHood/guestwlan)
   * [IRLremote](https://github.com/NicoHood/IRLremote)
   * [Nintendo](https://github.com/NicoHood/Nintendo)
   * [PinChangeInterrupt](https://github.com/NicoHood/PinChangeInterrupt)
