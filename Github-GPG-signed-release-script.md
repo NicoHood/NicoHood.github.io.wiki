@@ -5,6 +5,11 @@ This script is meant to provide a simple way to:
 * Compare the github tarball against the local files
 * Sign and hash the tarball of the release
 
+Changelog:
+* 13.12.2016 - Fixed tr command
+
+You can freely use this software under the MIT license.
+
 ```bash
 #!/bin/bash -ex
 
