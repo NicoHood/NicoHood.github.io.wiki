@@ -62,7 +62,7 @@ API_JSON=$(printf '{"tag_name": "%s","target_commitish": "%s","name": "%s","body
 RESULT=$(curl --data "$API_JSON" "https://api.github.com/repos/${USER_NAME}/${PROJECT_NAME}/releases" \
 -H "Accept: application/vnd.github.v3+json" -H "Authorization: token ${TOKEN}" )
 
-RELEASE_ID=$(echo "${RESULT}" | grep '^  "id": ' | tr "-dc [:digit:]")
+RELEASE_ID=$(echo "${RESULT}" | grep '^  "id": ' | tr -dc '[:digit:]')
 
 curl "https://uploads.github.com/repos/${USER_NAME}/${PROJECT_NAME}/releases/${RELEASE_ID}/assets?name=${PROJECT_NAME}-${TAG}.tar.gz.sig" \
 -H "Content-Type: application/pgp-signature" \
