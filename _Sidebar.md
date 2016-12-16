@@ -7,7 +7,7 @@
   * [PGP Email](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#pgp-email)
 * GPG
   * [How to sign sources with GPG in under 5 minutes](https://github.com/NicoHood/NicoHood.github.io/wiki/How-to-sign-sources-with-GPG-in-under-5-minutes)
-  * [Github GPG signed release script](https://github.com/NicoHood/NicoHood.github.io/wiki/Github-GPG-signed-release-script)
+  * [Github GPG signed release script](https://github.com/NicoHood/gpgithub#gpgtag)
   * [GPG signatures for source validation](https://github.com/NicoHood/NicoHood.github.io/wiki/GPG-signatures-for-source-validation)
   * [ArchLinux PKGBUILD Security Improvements](https://github.com/NicoHood/NicoHood.github.io/wiki/ArchLinux-PKGBUILD-Security-Improvements)
 * [Projects Overview](https://github.com/NicoHood?tab=repositories)
