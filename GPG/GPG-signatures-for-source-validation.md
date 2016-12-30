@@ -13,6 +13,7 @@ The Arch Linux team would appreciate it if you would provide us GPG signatures i
 * [ ] [Sign new tags](https://help.github.com/articles/signing-tags-using-gpg/)
 * Verify the Github Release tarball download against your local source
 * [ ] [Sign Github Release tarballs](https://wiki.debian.org/Creating%20signed%20GitHub%20releases)
+* [ ] Publish the [full fingerprint](https://lkml.org/lkml/2016/8/15/445)
 
 **Additional Information:**
 * https://github.com/NicoHood/NicoHood.github.io/wiki/How-to-sign-sources-with-GPG-in-under-5-minutes
