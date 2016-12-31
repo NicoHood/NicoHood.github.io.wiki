@@ -9,13 +9,13 @@ The Arch Linux team would appreciate it if you would provide us GPG signatures
 in order to verify easily and quickly your source code releases.
 
 **Overview of the required tasks:**
-* You can use [GPGithub](https://github.com/NicoHood/gpgithub) to automate the process
-* [ ] Create and/or use a 4096-bit RSA keypair for the file signing
-* Keep your key secret, use a strong unique passphrase for the key
-* [ ] Upload the public key to a key server and publish the [full fingerprint](https://lkml.org/lkml/2016/8/15/445)
-* [ ] Sign every new commit and tag
-* [ ] Create signed compressed release archives
-* The key may be used for [email encryption](https://www.enigmail.net/index.php/en/) too
+* You can use [GPGithub](https://github.com/NicoHood/gpgithub) to automate the process.
+* Create and/or use a 4096-bit RSA keypair for the file signing.
+* Keep your key secret, use a strong unique passphrase for the key.
+* Upload the public key to a key server and publish the [full fingerprint](https://lkml.org/lkml/2016/8/15/445).
+* Sign every new commit and tag.
+* Create signed compressed release archives.
+* The key may be used for [email encryption](https://www.enigmail.net/index.php/en/) too.
 
 **Additional Information:**
 * https://github.com/NicoHood/gpgithub
