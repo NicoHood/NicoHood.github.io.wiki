@@ -1,8 +1,12 @@
 GPG signatures for source validation
 
-As we all know, today more than ever before, it is crucial to be able to trust our computing environments. One of the main difficulties that package maintainers of Linux distributions face, is the difficulty to verify the authenticity and the integrity of the source code.
+As we all know, today more than ever before, it is crucial to be able to trust
+our computing environments. One of the main difficulties that package
+maintainers of Linux distributions face, is the difficulty to verify the
+authenticity and the integrity of the source code.
 
-The Arch Linux team would appreciate it if you would provide us GPG signatures in order to verify easily and quickly your source code releases.
+The Arch Linux team would appreciate it if you would provide us GPG signatures
+in order to verify easily and quickly your source code releases.
 
 **Overview of the required tasks:**
 * You can use [GPGithub](https://github.com/NicoHood/gpgithub) to automate the process
