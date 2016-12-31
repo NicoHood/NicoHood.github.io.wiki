@@ -21,4 +21,4 @@ The Arch Linux team would appreciate it if you would provide us GPG signatures i
 * https://www.qubes-os.org/doc/verifying-signatures/
 * https://developers.google.com/web/fundamentals/security/encrypt-in-transit/why-https
 
-Thanks.
+Thanks in advance.
