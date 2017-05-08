@@ -8,7 +8,7 @@ You can contact me with [OMEMO](https://conversations.im/omemo/) encrypted chat 
 * Android - [Conversations](https://conversations.im/)
 * IOs - [ChatSecure](https://chatsecure.org/)
 * Linux - [Dino](https://github.com/dino/dino)
-* Windows - [Gajim](https://gajim.org/)
+* Windows - [Gajim](https://gajim.org/) + OMEMO plugin
 * Server - [conversations.im](https://account.conversations.im/) or [jabber-germany](https://www.jabber-germany.de/)
 
 ## Tox
