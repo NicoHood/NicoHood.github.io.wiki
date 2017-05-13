@@ -31,7 +31,7 @@ Please search instructions for other providers on google.
 This is my public key id for **blog[at]nicohood[dot]de**: `9731 2D5E B9D7 AE7D 0BD4  3073 51DA E9B7 C1AE 9161`
 
 ```bash
-gpg2 --keyserver hkps://hkps.pool.sks-keyservers.net --recv-keys 97312D5EB9D7AE7D0BD4307351DAE9B7C1AE9161
+gpg2 --keyserver hkps://pgp.mit.edu --recv-keys 97312D5EB9D7AE7D0BD4307351DAE9B7C1AE9161
 ```
 
 ```
