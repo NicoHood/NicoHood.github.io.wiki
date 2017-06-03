@@ -1,5 +1,12 @@
 You have multiple options to get in touch with me. You can write in **English or German** to me.
 
+* [Github](#github)
+* [XMPP/Jabber with OMEMO](#xmppjabber-with-omemo)
+* [Tox](#tox)
+* [IRC](#irc)
+* [GPG Mail](#pgp-email)
+* [Donate](#donate)
+
 ## Github
 **Please do not use the Github issues to ask questions.** Only open bugs there or if you are unsure what your error gives. I will not answer general questions there. Try to read the documentation/wiki first.
 
@@ -174,3 +181,6 @@ nCSkfYkPKADD+ndLpTdEZNMPh+UbAQcZbMSR/98pc7/Lisc5
 =eRrb
 -----END PGP PUBLIC KEY BLOCK-----
 ```
+
+## Donate
+Donations along with feedback for my work are appreciated. Just get in contact with me in order to donate something.
