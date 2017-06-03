@@ -131,6 +131,7 @@ sed -i "s#^BINARIES=\"#\0/usr/bin/btrfs#g" /etc/mkinitcpio.conf
 mkinitcpio -k $(uname -r) -g /boot/initrd -c /etc/mkinitcpio.conf
 
 # Configure boot parameters to load the encrypted root
+# Uboot users need to write to /boot/boot.txt
 echo "initramfs initrd followkernel" >> /boot/config.txt
 sed -i "s#root=[^ ]*#cryptdevice=UUID=$(blkid /dev/sda2 -o value -s UUID):cryptarch root=/dev/mapper/cryptarch rootflags=subvol=/@#g" /boot/cmdline.txt
 
