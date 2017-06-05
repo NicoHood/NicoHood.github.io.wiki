@@ -5,7 +5,6 @@
   * [Tox](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#tox)
   * [IRC](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#irc)
   * [PGP Email](https://github.com/NicoHood/NicoHood.github.io/wiki/Support-and-Contact#pgp-email)
-Security-Improvements)
 * [Projects Overview](https://github.com/NicoHood?utf8=%E2%9C%93&tab=repositories&q=&type=source&language=)
   * [**HID Project**](https://github.com/NicoHood/HID)
   * [**HoodLoader2**](https://github.com/NicoHood/HoodLoader2)
