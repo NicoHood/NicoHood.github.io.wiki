@@ -21,8 +21,8 @@
   * [NHP](https://github.com/NicoHood/NicoHoodProtocol)
   * [Arduino Lego Case](https://github.com/NicoHood/Arduino-Lego-Case)
 * Projects contributed to
-  * [ArchLinux](https://www.archlinux.org/people/trusted-users/#NicoHood)
-  * [Arduino](https://github.com/arduino/Arduino)
+  * [**ArchLinux**](https://www.archlinux.org/people/trusted-users/#NicoHood)
+  * [**Arduino**](https://github.com/arduino/Arduino)
   * [Arduino IDE for ARM](https://github.com/arduino/Arduino/pull/4457)
   * [IPod Shuffle Script](https://github.com/nims11/IPod-Shuffle-4g)
   * [Mooltipass](https://github.com/limpkin/mooltipass)
