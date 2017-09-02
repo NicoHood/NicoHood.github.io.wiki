@@ -11,6 +11,7 @@
   * [(old) HoodLoader](https://github.com/NicoHood/Hoodloader)
   * [**GPGit**](https://github.com/NicoHood/gpgit)
   * [**Linux Security Database**](https://nicohood.github.io/LSD)
+  * [DMBS AVR Library Collection](https://github.com/NicoHood/avr)
   * [Guest-WLAN](https://github.com/NicoHood/guestwlan)
   * [IRLremote](https://github.com/NicoHood/IRLremote)
   * [Nintendo](https://github.com/NicoHood/Nintendo)
