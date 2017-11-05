@@ -11,12 +11,12 @@ You have multiple options to get in touch with me. You can write in **English or
 **Please do not use the Github issues to ask questions.** Only open bugs there or if you are unsure what your error gives. I will not answer general questions there. Try to read the documentation/wiki first.
 
 ## XMPP/Jabber with OMEMO
-You can contact me with [OMEMO](https://conversations.im/omemo/) encrypted chat via Jabber: `nicohood@jabber.ccc.de`. OMEMO supported chat clients can be found [here](https://omemo.top/) and secure servers [here](https://gultsch.de/compliance_ranked.html). I recommend the following:
+You can contact me with [OMEMO](https://conversations.im/omemo/) encrypted chat via Jabber: `nicohood@conversations.im`. OMEMO supported chat clients can be found [here](https://omemo.top/) and secure servers [here](https://gultsch.de/compliance_ranked.html). I recommend the following:
 * Android - [Conversations](https://conversations.im/)
 * IOs - [ChatSecure](https://chatsecure.org/)
 * Linux - [Dino](https://github.com/dino/dino)
 * Windows - [Gajim](https://gajim.org/) + OMEMO plugin
-* Server - [conversations.im](https://account.conversations.im/) or [jabber-germany](https://www.jabber-germany.de/)
+* Server - [conversations.im](https://account.conversations.im/)
 
 ## Tox
 **Tox is the best way to contact me right now.** It is a quick, easy, multiplatform and secure chat messenger. You can get Tox from its [official webpage](https://tox.chat/). My ID is `nicohood@toxme.io` or
