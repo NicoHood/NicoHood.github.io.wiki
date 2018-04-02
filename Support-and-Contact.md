@@ -28,7 +28,7 @@ You can contact me with [OMEMO](https://conversations.im/omemo/) encrypted chat 
 I am **sometimes** online on IRC. You can reach me via the freenode server, I am mostly online in the `#arduino` channel. Username `NicoHood`. [OTR](https://securityinabox.org/en/guide/pidgin/windows) is appreciated. For an easier encrypted chat setup please use Tox.
 
 ## PGP Email
-If you want to email me, **only PGP mails are accepted**. Any other mail might be read, but not answered. Please put **"SECURE"** as subject, since the subject is not encrypted metadata.
+If you want to email me, **only PGP mails are accepted**. Any other mail might be read, but not answered.
 
 How you can setup your E-Mail client with PGP you can read up anywhere on the internet. Here is an example for [Thunderbird](https://support.mozilla.org/en-US/kb/digitally-signing-and-encrypting-messages),
 [gmx](https://hilfe.gmx.net/sicherheit/pgp.html), [web.de](https://hilfe.web.de/sicherheit/pgp.html)
