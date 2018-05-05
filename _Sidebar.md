@@ -27,6 +27,7 @@
   * [**Arduino**](https://github.com/arduino/Arduino)
   * [Arduino IDE for ARM](https://github.com/arduino/Arduino/pull/4457)
   * [IPod Shuffle Script](https://github.com/nims11/IPod-Shuffle-4g)
+  * [Strichliste](https://github.com/hackerspace-bootstrap/strichliste)
   * [Mooltipass](https://github.com/limpkin/mooltipass)
   * [LUFA](https://github.com/abcminiuser/lufa)
   * [Hyperion](https://github.com/tvdzwan/hyperion)
