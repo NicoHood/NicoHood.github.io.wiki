@@ -7,6 +7,8 @@ You have multiple options to get in touch with me. You can write in **English or
 * [GPG Mail](#pgp-email)
 * [Donate](#donate)
 
+<a href="https://www.buymeacoffee.com/Mnwg9NrCK" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>
+
 ## Github
 **Please do not use the Github issues to ask questions.** Only open bugs there or if you are unsure what your error gives. I will not answer general questions there. Try to read the documentation/wiki first.
 
