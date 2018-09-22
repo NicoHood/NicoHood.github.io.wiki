@@ -9,4 +9,6 @@ Its more a personal collection of notes which I just want to share.
 
 If this webspace ever goes offline, please refer to www.NicoHood.de to get the latest information about my projects.
 
+<a href="https://www.buymeacoffee.com/Mnwg9NrCK" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: auto !important;width: auto !important;" ></a>
+
 **[>>> Contact me <<<](Support-and-Contact)**
