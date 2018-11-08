@@ -1,8 +1,8 @@
 You have multiple options to get in touch with me. You can write in **English or German** to me.
 
 * [Github](#github)
-* [XMPP/Jabber with OMEMO](#xmppjabber-with-omemo)
-* [Tox](#tox)
+* [Conversations: XMPP/Jabber with OMEMO](#xmppjabber-with-omemo)
+* ~~[Tox](#tox)~~
 * [IRC](#irc)
 * [GPG Mail](#pgp-email)
 * [Donate](#donate)
@@ -21,10 +21,7 @@ You can contact me with [OMEMO](https://conversations.im/omemo/) encrypted chat 
 * Server - [conversations.im](https://account.conversations.im/)
 
 ## Tox
-**Tox is the best way to contact me right now.** It is a quick, easy, multiplatform and secure chat messenger. You can get Tox from its [official webpage](https://tox.chat/). My ID is `nicohood@toxme.io` or
-```
-458F1876CC96B0DC0F7A08D0AB6511FA9FFE7E9F165D2AF1695022B527E02F01B9D093C5285A
-```
+I do not use tox anymore because conversations/dino is simpler to use. Please use that instead.
 
 ## IRC
 I am **sometimes** online on IRC. You can reach me via the freenode server, I am mostly online in the `#arduino` channel. Username `NicoHood`. [OTR](https://securityinabox.org/en/guide/pidgin/windows) is appreciated. For an easier encrypted chat setup please use Tox.
