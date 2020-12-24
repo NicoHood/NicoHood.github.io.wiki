@@ -10,7 +10,7 @@ You have multiple options to get in touch with me. You can write in **English or
 **Please do not use the Github issues to ask questions.** Only open bugs there or if you are unsure what your error gives. I will not answer general questions there. Try to read the documentation/wiki first.
 
 ## PGP Email
-If you want to email me, **only PGP mails are accepted**. Any other mail might be read, but not answered.
+You can reach me via Email, **PGP encrypted emails are preferred**.
 
 How you can setup your E-Mail client with PGP you can read up anywhere on the internet. Here is an example for [Thunderbird](https://support.mozilla.org/en-US/kb/digitally-signing-and-encrypting-messages),
 [gmx](https://hilfe.gmx.net/sicherheit/pgp.html), [web.de](https://hilfe.web.de/sicherheit/pgp.html)
